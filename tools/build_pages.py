@@ -46,7 +46,7 @@ MIS_TEMPLATE = {"path": "/mis-report-template/", "file": "/assets/downloads/accu
                 "card": "An Excel MIS pack for SMEs: P&L against budget, KPIs, working-capital days, a three-month cash outlook and commentary prompts."}
 CT_CHECK = {"path": "/corporate-tax-check/", "name": "Corporate Tax Filing Check",
             "card": "Answer up to five questions to see whether you must register and file for UAE Corporate Tax, and whether Small Business Relief may apply."}
-CT_CHECKED = "22 October 2026"
+CT_CHECKED = "1 December 2026"
 SV_CHECK = {"path": "/supplier-verification-check/", "name": "Supplier Verification Check (VAT)",
             "pdf": "/assets/downloads/accuminds-supplier-verification-checklist.pdf",
             "card": "Which FTA Decision 13 of 2026 checks apply before you claim input VAT on a supplier's invoice, with a printable checklist."}
@@ -56,7 +56,7 @@ FTA_VATP048 = ("FTA public clarification VATP048 (11 November 2026)",
                "https://tax.gov.ae/Datafolder/Files/Guides/VAT/PublicClarifications/VATP048%20Verification%20of%20the%20Validity%20and%20Integrity%20of%20Supplies.pdf")
 TRN_CHECK = {"path": "/trn-verification-uae/", "name": "TRN Verification and Format Check",
              "card": "Check that a UAE TRN has the right format, then confirm it on the FTA website: the steps, and when a TRN must be on a tax invoice."}
-TRN_CHECKED = "31 October 2026"
+TRN_CHECKED = "1 December 2026"
 FTA_HOME = ("FTA website: TRN/TIN verification", "https://tax.gov.ae/en/default.aspx")
 VAT_EXEC_REG = ("UAE Legislation: Cabinet Resolution No. 52 of 2017", "https://uaelegislation.gov.ae/en/legislations/1226")
 VAT_CALC = {"path": "/vat-calculator-uae/", "name": "UAE VAT Calculator",
@@ -79,7 +79,7 @@ VAT_CALC_ANSWER = {
 PRIVACY = {"path": "/privacy/", "updated": "12 November 2026"}
 VAT_REG = {"path": "/vat-registration-uae/", "name": "VAT Registration Check",
            "card": "Do you have to register for UAE VAT, or can you choose to? Check the AED 375,000 and AED 187,500 thresholds, then see the documents and EmaraTax steps."}
-VAT_REG_CHECKED = "31 October 2026"
+VAT_REG_CHECKED = "1 December 2026"
 VAT_ER = ("FTA: VAT Executive Regulation, Cabinet Decision No. 52 of 2017 as amended (unofficial translation, September 2026)",
           "https://tax.gov.ae//Datafolder/Files/Legislation/2026/Law-No-8-of-2017-and-its-amendments--09-2026.pdf")
 VAT_REG_ANSWER = {
@@ -97,7 +97,7 @@ VAT_REG_ANSWER = {
 }
 CT_REG = {"path": "/corporate-tax-registration-uae/", "name": "Corporate Tax Registration Deadline",
           "card": "Find your UAE Corporate Tax registration deadline under FTA Decision No. 3 of 2024, then see the documents, EmaraTax steps and the late registration penalty waiver."}
-CT_REG_CHECKED = "31 October 2026"
+CT_REG_CHECKED = "1 December 2026"
 CT_RETURN = {"path": "/corporate-tax-return-uae/", "name": "Corporate Tax Return Deadline and Filing Guide",
              "card": "Find your UAE Corporate Tax return and payment deadline from your financial year end, then see who must file, what the return needs and the penalties for filing or paying late."}
 CT_RETURN_CHECKED = "12 November 2026"
@@ -135,10 +135,10 @@ FTA_PENALTIES = ("FTA: Cabinet Decision No. 40 of 2017 as amended (unofficial tr
 # Free tool published from the uae-einvoice-checker repo (npm run sync:checker).
 GRATUITY = {"path": "/gratuity-calculator/", "name": "UAE Gratuity Calculator",
             "card": "End-of-service gratuity under the federal Labour Law: 21 and 30 days' basic wage, part years, part-time work and the cap."}
-GRATUITY_CHECKED = "28 October 2026"
+GRATUITY_CHECKED = "1 December 2026"
 LEAVE = {"path": "/leave-salary-calculator/", "name": "UAE Leave Salary Calculator",
          "card": "Annual leave days and pay under the federal Labour Law: unused leave paid out at basic salary when you leave, and full pay while on leave."}
-LEAVE_CHECKED = "31 October 2026"
+LEAVE_CHECKED = "1 December 2026"
 SETTLEMENT = {"path": "/final-settlement-calculator/", "name": "UAE Final Settlement Calculator",
               "card": "Final dues when a job ends under the federal Labour Law: unpaid salary, gratuity, unused leave, notice pay and deductions, in one total."}
 SETTLEMENT_CHECKED = "5 November 2026"

@@ -28,7 +28,7 @@ MOF_EINV_GUIDE = ("Ministry of Finance: UAE e-invoicing", "https://mof.gov.ae/en
 MOF_EINV_OCT = ("Ministry of Finance: e-invoicing amendments (19 October 2026)",
                 "https://mof.gov.ae/en/news/ministry-of-finance-amends-electronic-invoicing-regulations-to-ease-the-burden-on-businesses/")
 FTA_EINV = ("FTA: UAE e-invoicing", "https://tax.gov.ae/en/content/uae.einvoicing.aspx")
-MOF_EINV_GUIDELINES = ("Ministry of Finance: UAE Electronic Invoicing Guidelines v2.0 (26 October 2026)",
+MOF_EINV_GUIDELINES = ("Ministry of Finance: UAE Electronic Invoicing Guidelines v2.1 (25 November 2026)",
                        "https://mof.gov.ae/wp-content/uploads/2026/10/UAE-Electronic-Invoicing-Guidelines_En.pdf")
 MOF_EINV_PENALTIES = ("Ministry of Finance: updated e-invoicing penalties (30 October 2026)",
                       "https://mof.gov.ae/en/news/mof-announces-updated-administrative-penalties-related-to-the-uae-einvoicing-system-to-enhance-clarity-and-support-business-compliance/")

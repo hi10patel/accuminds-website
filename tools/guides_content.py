@@ -7,7 +7,7 @@ Finance list and the vendors' own pages on the date in CHECKED, and update it.
 """
 from pages_content import MOF_EINV, MOF_EINV_GUIDE, MOF_EINV_OCT
 
-CHECKED = "22 October 2026"
+CHECKED = "1 December 2026"
 
 MOF_ASP = ("Ministry of Finance: eInvoicing Accredited Service Providers",
            "https://mof.gov.ae/en/about-us/initiatives/einvoicing/einvoicing-accredited-service-providers-asps/")
@@ -49,10 +49,11 @@ GUIDES = [
         "h1": "QuickBooks and UAE e-invoicing: connecting to an ASP",
         "lead": "QuickBooks is not a UAE Accredited Service Provider, so QuickBooks users exchange e-invoices through a separate accredited provider. Here is how to choose one, connect it and get your data ready.",
         "card": "QuickBooks is not an accredited provider: how to connect through one, and what to ask before you sign.",
-        "answer": "QuickBooks Online is sold in the UAE, but Intuit is not on the Ministry of Finance list of eInvoicing Accredited Service Providers, and QuickBooks' UAE pages do not describe built-in e-invoicing. To comply, choose an Accredited Service Provider (ASP) that can take your invoices from QuickBooks, appoint it in EmaraTax, and clean your QuickBooks data so every invoice carries the fields the UAE format (PINT AE) requires.",
+        "answer": "QuickBooks Online is sold in the UAE, but Intuit is not on the Ministry of Finance list of eInvoicing Accredited Service Providers, and QuickBooks' built-in UAE e-invoicing, through an accredited partner, is announced as coming soon but not yet launched. Until it is available on your plan, choose an Accredited Service Provider (ASP) that can take your invoices from QuickBooks, appoint it in EmaraTax, and clean your QuickBooks data so every invoice carries the fields the UAE format (PINT AE) requires.",
         "status": [
             ("Is QuickBooks an accredited provider?", "No. Intuit and QuickBooks do not appear on the Ministry of Finance list of eInvoicing Accredited Service Providers (checked " + CHECKED + ").", MOF_ASP),
-            ("Does QuickBooks have built-in UAE e-invoicing?", "Not stated on QuickBooks' UAE website, which describes VAT tracking and invoicing but not Peppol or PINT AE e-invoicing (checked " + CHECKED + ").", QB_AE),
+            ("Does QuickBooks have built-in UAE e-invoicing?", "Announced, not yet launched. QuickBooks' UAE website says e-invoicing is coming soon, built into QuickBooks, with the e-invoicing service provided by Fonoa Gulf Technology Services LLC, subject to launch and plan eligibility (checked " + CHECKED + ").", QB_AE),
+            ("Is QuickBooks' e-invoicing partner accredited?", "Yes. Fonoa Gulf Technology Services LLC is on the Ministry of Finance list, accreditation number 149104 (checked " + CHECKED + ").", MOF_ASP),
             ("What this means", "Your ASP sends and receives the e-invoices. QuickBooks stays your accounting system, connected to the ASP by an integration or a data export, depending on what the ASP offers.", MOF_ASP),
         ],
         "steps_title": "From QuickBooks to compliant e-invoices",
@@ -74,7 +75,7 @@ GUIDES = [
         "faq": [
             ("Do I have to leave QuickBooks for UAE e-invoicing?", "No. You can keep QuickBooks and send e-invoices through an Accredited Service Provider that connects to it. Some businesses move to an accounting system with built-in e-invoicing instead; that is a choice, not a requirement."),
             ("Is QuickBooks an Accredited Service Provider in the UAE?", "No. Intuit and QuickBooks are not on the Ministry of Finance list of eInvoicing Accredited Service Providers as checked on " + CHECKED + "."),
-            ("Is there a QuickBooks Peppol or PINT AE integration for the UAE?", "Not from QuickBooks itself: its UAE website does not describe Peppol or PINT AE e-invoicing (checked " + CHECKED + "). The integration comes from your Accredited Service Provider, which connects to QuickBooks or takes an export of your invoices and sends them in the PINT AE format over Peppol. Ask each provider how it connects to QuickBooks before you sign."),
+            ("Is there a QuickBooks Peppol or PINT AE integration for the UAE?", "Not yet. QuickBooks' UAE website says built-in e-invoicing is coming soon, provided through Fonoa Gulf Technology Services LLC, an Accredited Service Provider, subject to launch and plan eligibility (checked " + CHECKED + "). Until then, the integration comes from your Accredited Service Provider, which connects to QuickBooks or takes an export of your invoices and sends them in the PINT AE format over Peppol. Ask each provider how it connects to QuickBooks before you sign."),
             ("What is my Peppol ID?", "Once your ASP onboards you, your Peppol participant ID is 0235 followed by your 10-digit TIN."),
             ("When must my business appoint an ASP?", "31 March 2027 if your revenue is below AED 50 million. For revenue of AED 50 million or more the deadline was 30 October 2026: if you missed it, appoint one now, because e-invoicing applies from 1 January 2027."),
             ("Do e-invoices have to be stored inside the UAE?", "No, not since Ministerial Decision No. 197 of 2026, effective 1 October 2026. You must still keep them, with their data, for the period set by the Tax Procedures Law and provide them to the FTA on request."),

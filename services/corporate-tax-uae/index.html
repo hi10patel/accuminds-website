@@ -73,6 +73,28 @@
         "@type": "Country",
         "name": "United Arab Emirates"
       },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Corporate Tax registration",
+          "priceCurrency": "AED",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 500,
+            "priceCurrency": "AED"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Corporate Tax return",
+          "priceCurrency": "AED",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 1500,
+            "priceCurrency": "AED"
+          }
+        }
+      ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Corporate Tax Services",
@@ -154,6 +176,14 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does Corporate Tax filing cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Corporate Tax registration starts from AED 500, and preparing and filing the annual Corporate Tax return from AED 1,500. The final fee depends on the size of the business and the adjustments needed, and is fixed in writing after a free call."
+          }
+        },
         {
           "@type": "Question",
           "name": "Do I need to register for Corporate Tax if my profit is below AED 375,000?",
@@ -321,6 +351,19 @@
         </dl>
       </div>
     </section>
+    <section class="section" aria-labelledby="fees-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Fees</p>
+          <h2 id="fees-title" data-reveal="mask">Starting fees, fixed in writing.</h2>
+          <p class="lead" data-reveal>Your final fee depends on the size and condition of your records. We agree it in writing after a free call, before any work starts. Accuminds is not registered for VAT, so no VAT is added.</p>
+        </div>
+        <dl class="facts-list" data-reveal-stagger>
+          <div class="fact-row"><dt>Corporate Tax registration</dt><dd>From AED 500 one-time</dd></div>
+          <div class="fact-row"><dt>Corporate Tax return</dt><dd>From AED 1,500 per year</dd></div>
+        </dl>
+      </div>
+    </section>
     <section class="section section--white" aria-labelledby="faq-title">
       <div class="container">
         <div class="section-head">
@@ -328,6 +371,10 @@
           <h2 id="faq-title" data-reveal="mask">Common questions, answered.</h2>
         </div>
         <div class="faq-list" data-reveal-stagger>
+          <details class="faq-item">
+            <summary><h3>How much does Corporate Tax filing cost?</h3><svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary>
+            <p>Corporate Tax registration starts from AED 500, and preparing and filing the annual Corporate Tax return from AED 1,500. The final fee depends on the size of the business and the adjustments needed, and is fixed in writing after a free call.</p>
+          </details>
           <details class="faq-item">
             <summary><h3>Do I need to register for Corporate Tax if my profit is below AED 375,000?</h3><svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></summary>
             <p>Yes. The AED 375,000 band is taxed at 0%, but it does not remove the obligation to register and file a return.</p>

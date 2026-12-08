@@ -4,7 +4,9 @@ Rules for this file:
 - Only state facts we can source. Regulatory facts go in "facts" with a source
   link and are re-checked on the date in REVIEWED. Update REVIEWED when you
   re-check them.
-- No invented claims (client numbers, certifications, guarantees, prices).
+- No invented claims (client numbers, certifications, guarantees).
+- "prices" are owner-approved starting fees (8 December 2026): (label, AED or None, basis).
+  Change them only on the owner's instruction.
 - "experience" describes the lead's own background (owner-approved, October
   2026): no names, no employer names, no figures. Do not present it as
   Accuminds client results.
@@ -58,7 +60,10 @@ SERVICES = [
             "Companies preparing for VAT or Corporate Tax registration that need clean records first",
         ],
         "facts": [],
+        "prices": [("Bookkeeping", 1000, "per month"), ("Accounting system set-up", 1000, "one-time")],
         "faq": [
+            ("How much do bookkeeping services cost?",
+             "Monthly bookkeeping starts from AED 1,000 a month, and setting up your accounting system from AED 1,000 one-time. The final fee depends on your monthly transaction volume and is fixed in writing after a free call."),
             ("Do UAE free zone companies need to keep accounts?",
              "Yes. Under UAE Corporate Tax, businesses must keep accounting records and financial statements that support their tax returns, and many free zone authorities also require audited financial statements for licence renewal. The exact requirement depends on your free zone and licence, so we confirm what applies to you at the start."),
             ("Can you catch up on months of unrecorded transactions?",
@@ -104,7 +109,10 @@ SERVICES = [
             ("Voluntary registration", "Businesses whose taxable supplies and imports, or taxable expenses, exceed AED 187,500 may register voluntarily.", FTA_VAT_TOPIC),
             ("Return deadline", "Each VAT return is due no later than the 28th day after the end of the tax period (the next working day if that falls on a holiday), and must be filed even if no tax is payable.", FTA_VAT_REG),
         ],
+        "prices": [("VAT registration", 750, "one-time"), ("VAT return filing", 750, "per quarter")],
         "faq": [
+            ("How much does VAT registration cost?",
+             "VAT registration starts from AED 750, and VAT return filing from AED 750 a quarter. The final fee depends on your transaction volume and how clean your records are, and is fixed in writing after a free call."),
             ("When does a UAE business have to register for VAT?",
              "When its taxable supplies and imports have exceeded AED 375,000 over the previous 12 months, or are expected to exceed it within the next 30 days. Below that, registration is voluntary from AED 187,500."),
             ("How often are VAT returns filed in the UAE?",
@@ -149,7 +157,10 @@ SERVICES = [
             ("Small Business Relief", "Resident businesses with revenue of AED 3 million or less may elect to be treated as having no taxable income, for tax periods ending on or before 31 December 2029. Registration and a return are still required.", MOF_SBR),
             ("Audited statements", "Audited financial statements are required for businesses with revenue above AED 50 million and for Qualifying Free Zone Persons (Ministerial Decision No. 84 of 2025).", ("Ministerial Decision No. 84 of 2025", "https://mof.gov.ae/wp-content/uploads/2025/04/Ministerial-Decision-No.-84-of-2025-on-Audited-Financial-Statements.pdf")),
         ],
+        "prices": [("Corporate Tax registration", 500, "one-time"), ("Corporate Tax return", 1500, "per year")],
         "faq": [
+            ("How much does Corporate Tax filing cost?",
+             "Corporate Tax registration starts from AED 500, and preparing and filing the annual Corporate Tax return from AED 1,500. The final fee depends on the size of the business and the adjustments needed, and is fixed in writing after a free call."),
             ("Do I need to register for Corporate Tax if my profit is below AED 375,000?",
              "Yes. The AED 375,000 band is taxed at 0%, but it does not remove the obligation to register and file a return."),
             ("What is Small Business Relief?",
@@ -199,7 +210,10 @@ SERVICES = [
             ("Penalties", "Cabinet Decision No. 173 of 2026 replaced Cabinet Decision No. 106 of 2025. Not meeting the implementation obligations costs AED 5,000, then AED 5,000 for each month or part of a month it continues, up to AED 50,000 in any 12 consecutive months. There is no longer a penalty for not notifying a system failure, and only one penalty applies where the same business is both issuer and recipient.", MOF_EINV_PENALTIES),
             ("No penalties while voluntary", "E-invoicing penalties do not apply to e-invoices issued voluntarily before your mandatory date.", MOF_EINV_GUIDELINES),
         ],
+        "prices": [("E-invoicing readiness assessment", 2500, "one-time")],
         "faq": [
+            ("How much does e-invoicing readiness support cost?",
+             "A readiness assessment starts from AED 2,500, depending on how many invoices you issue each month. Implementation support is quoted after the assessment. Fees charged by your Accredited Service Provider are separate and paid to them directly."),
             ("When does e-invoicing become mandatory in the UAE?",
              "On 1 January 2027 for businesses with revenue of AED 50 million or more, on 1 July 2027 for businesses below that, and on 1 October 2027 for government entities. Each must appoint an Accredited Service Provider first: by 30 October 2026 for the first group (now passed), and by 31 March 2027 for the others."),
             ("What is an Accredited Service Provider (ASP)?",
@@ -256,7 +270,10 @@ SERVICES = [
                 ("Tools", "Excel financial models, Power BI dashboards and ERP systems."),
             ],
         },
+        "prices": [("CFO advisory", None, "quoted after a free call")],
         "faq": [
+            ("How much does CFO advisory cost?",
+             "It depends on the scope and how many days a month you need. We quote a fixed monthly fee after a free call, agreed in writing before work starts."),
             ("What does a part-time CFO do?",
              "The same strategic work as a full-time CFO (forecasting, cash planning, reporting to owners or investors, and decision support) for a set number of days or hours each month."),
             ("When does an SME need a CFO?",
@@ -305,7 +322,10 @@ SERVICES = [
                 ("Tools", "Excel financial models, Power BI dashboards and ERP systems."),
             ],
         },
+        "prices": [("Monthly MIS & reporting", 1500, "per month")],
         "faq": [
+            ("How much does MIS reporting cost?",
+             "Monthly MIS reporting starts from AED 1,500 a month. The final fee depends on the reports you need and how many entities or cost centres they cover, and is fixed in writing after a free call."),
             ("What is MIS in accounting?",
              "A management information system: the structure, reports and dashboards that turn accounting data into information managers use to run the business."),
             ("What is in a monthly management pack?",

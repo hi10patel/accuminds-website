@@ -413,6 +413,10 @@ def service_page(s):
         {"@type": "Service", "@id": f"{canonical}#service", "name": s["name"], "serviceType": s["name"],
          "description": s["description"], "url": canonical, "provider": {"@id": ORG_ID},
          "areaServed": {"@type": "Country", "name": "United Arab Emirates"},
+         **({"offers": [
+             {"@type": "Offer", "name": n, "priceCurrency": "AED",
+              "priceSpecification": {"@type": "PriceSpecification", "minPrice": v, "priceCurrency": "AED"}}
+             for n, v, _ in s["prices"] if v is not None]} if any(v for _, v, _ in s.get("prices", [])) else {}),
          "hasOfferCatalog": {"@type": "OfferCatalog", "name": s["name"], "itemListElement": [
              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "description": d}} for n, d in s["included"]]}},
         breadcrumbs_ld(trail),
@@ -463,6 +467,25 @@ def service_page(s):
           <p class="eyebrow" data-reveal>Key facts</p>
           <h2 id="facts-title" data-reveal="mask">The rules, in brief.</h2>
           <p class="lead" data-reveal>From official UAE sources, last reviewed {e(REVIEWED)}. Rules change, so we confirm what applies to your business before acting.</p>
+        </div>
+        <dl class="facts-list" data-reveal-stagger>
+{rows}
+        </dl>
+      </div>
+    </section>"""
+
+    prices_section = ""
+    if s.get("prices"):
+        rows = "\n".join(
+            f'          <div class="fact-row"><dt>{e(n)}</dt><dd>{"From AED " + format(v, ",") + " " + e(b) if v is not None else e(b[:1].upper() + b[1:])}</dd></div>'
+            for n, v, b in s["prices"])
+        prices_section = f"""
+    <section class="section" aria-labelledby="fees-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Fees</p>
+          <h2 id="fees-title" data-reveal="mask">Starting fees, fixed in writing.</h2>
+          <p class="lead" data-reveal>Your final fee depends on the size and condition of your records. We agree it in writing after a free call, before any work starts. Accuminds is not registered for VAT, so no VAT is added.</p>
         </div>
         <dl class="facts-list" data-reveal-stagger>
 {rows}
@@ -521,7 +544,7 @@ def service_page(s):
         </ul>
       </div>
     </section>
-{experience_section}{facts_section}
+{experience_section}{facts_section}{prices_section}
     <section class="section section--white" aria-labelledby="faq-title">
       <div class="container">
         <div class="section-head">

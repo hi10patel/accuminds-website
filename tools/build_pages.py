@@ -132,6 +132,28 @@ FTA_DEC3 = ("FTA Decision No. 3 of 2024 (unofficial translation)",
             "https://tax.gov.ae/Datafolder/Files/Legislation/FTA%20Decision%20No.%203%20of%202024%20on%20Registration%20Timeline%20for%20Corporate%20Tax%20-%20For%20publishing.pdf")
 FTA_PENALTIES = ("FTA: Cabinet Decision No. 40 of 2017 as amended (unofficial translation)",
                  "https://tax.gov.ae/Datafolder/Files/Legislation/2025/Cabinet%20Decision%20No.%2040%20of%202017%20and%20its%20amendments%20-%20publishing%2011%202025.pdf")
+TRC = {"path": "/tax-residency-certificate-uae/", "name": "UAE Tax Residency Certificate: Eligibility, Fees and Documents",
+       "card": "Check whether you qualify for a UAE Tax Residency Certificate, what the FTA charges and which documents to upload, for individuals and companies, for treaty or other purposes."}
+TRC_CHECKED = "8 December 2026"
+FTA_TRC = ("FTA: Tax Residency and Commercial Activity Certificate service (updated 22 October 2026)",
+           "https://tax.gov.ae/en/services/issuance.of.tax.certificates.aspx")
+CD85 = ("UAE Legislation: Cabinet Decision No. 85 of 2022 on tax residency", "https://uaelegislation.gov.ae/en/legislations/1574")
+MD27 = ("FTA: Ministerial Decision No. 27 of 2023 (unofficial translation)",
+        "https://tax.gov.ae/datafolder/Files/Legislation/Corporate%20Tax/Ministerial%20Decision%20No.%2027%20of%202023%20-%20For%20publishing.pdf")
+MOF_TREATIES = ("Ministry of Finance: International Treaties Dashboard", "https://mof.gov.ae/en/open-data/international-treaties-dashboard")
+TRC_ANSWER = {
+    "lead": "A UAE Tax Residency Certificate (TRC) is issued by the Federal Tax Authority on EmaraTax. It proves you are tax resident in the UAE, to use a double tax treaty or for other purposes.",
+    "points": [
+        "AED 50 to apply, plus AED 500 if you have a Corporate Tax TRN",
+        "Without one: AED 1,000 for individuals, AED 1,750 for companies",
+        "Printed copy: AED 250 each; fees are not refunded if rejected",
+        "Decision within 10 business days of a complete application",
+        "Individuals: 183 days in the UAE, or 90 days with conditions",
+        "Companies: set up in the UAE at least 12 months ago",
+    ],
+    "example": "A company registered for Corporate Tax that wants one printed certificate pays AED 50 + AED 500 + AED 250 = AED 800.",
+    "source": "FTA service card (updated 22 October 2026); Cabinet Decision No. 85 of 2022, Articles 3 and 4; Ministerial Decision No. 27 of 2023.",
+}
 # Free tool published from the uae-einvoice-checker repo (npm run sync:checker).
 GRATUITY = {"path": "/gratuity-calculator/", "name": "UAE Gratuity Calculator",
             "card": "End-of-service gratuity under the federal Labour Law: 21 and 30 days' basic wage, part years, part-time work and the cap."}
@@ -302,7 +324,7 @@ def footer_columns(current=None, base="/services/"):
         # (DataForSEO, October 2026): gratuity 49,500; TRN verification 8,100; e-invoicing 2,900;
         # Corporate Tax registration 1,900 + 720; VAT registration 1,900; final settlement 1,000 + 390;
 # leave salary 1,000;
-        # Corporate Tax filing 880; MIS report 480; supplier verification 10.
+        # tax residency certificate 1,300; Corporate Tax filing 880; MIS report 480; supplier verification 10.
         ("Free tools", [
             li(GRATUITY["path"], "Gratuity Calculator"),
             li(TRN_CHECK["path"], "TRN Verification"),
@@ -311,6 +333,7 @@ def footer_columns(current=None, base="/services/"):
             li(CT_REG["path"], "Corporate Tax Registration Deadline"),
             li(CT_RETURN["path"], "Corporate Tax Return Deadline"),
             li(VAT_REG["path"], "VAT Registration Check"),
+            li(TRC["path"], "Tax Residency Certificate"),
             li(SETTLEMENT["path"], "Final Settlement Calculator"),
             li(LEAVE["path"], "Leave Salary Calculator"),
             li(CT_CHECK["path"], "Corporate Tax Filing Check"),
@@ -801,7 +824,7 @@ def tool_groups():
     return [
         ("Payroll and end of service", [("Calculator", GRATUITY), ("Calculator", SETTLEMENT), ("Calculator", LEAVE)]),
         ("VAT", [("Calculator", VAT_CALC), ("Check", VAT_REG), ("Check", TRN_CHECK), ("Checklist", SV_CHECK)]),
-        ("Corporate Tax", [("Check", CT_REG), ("Guide", CT_RETURN), ("Check", CT_CHECK)]),
+        ("Corporate Tax", [("Check", CT_REG), ("Guide", CT_RETURN), ("Check", CT_CHECK), ("Check", TRC)]),
         ("Reporting and e-invoicing", [("Excel template", MIS_TEMPLATE), ("Checker", CHECKER)]),
     ]
 
@@ -1179,6 +1202,180 @@ def ct_return_page():
         "Find the date your return and payment are due, then see who must file, what the return needs and what filing late costs.",
         ctas, inner, "your Corporate Tax return")
     out = ROOT / CT_RETURN["path"].strip("/") / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(body, encoding="utf-8")
+    return out
+
+
+def trc_page():
+    canonical = f"{SITE}{TRC['path']}"
+    rules = [
+        ("What it is", "A certificate from the FTA that you are tax resident in the UAE: for a double tax treaty the UAE has signed and that is in effect, or for other purposes. The FTA can also stamp a form issued by another country.", FTA_TRC),
+        ("Companies", "A company is tax resident if it was set up or recognised under UAE law, which includes free zone companies, or is resident under a UAE tax law. A branch registered by a foreign company is not (Article 3).", CD85),
+        ("Who cannot apply", "Branches of foreign companies and offshore companies, which the FTA does not treat as established in the UAE, and companies set up less than 12 months ago.", FTA_TRC),
+        ("Individuals: 183 days", "Physically present in the UAE for 183 days or more in the relevant 12 consecutive months (Article 4).", CD85),
+        ("Individuals: 90 days", "Present for 90 days or more in the 12 months, holding UAE or GCC nationality or a valid UAE residence permit, and with a permanent place of residence or a job or business in the UAE (Article 4).", CD85),
+        ("Individuals: main home", "Or the usual or primary place of residence and the centre of financial and personal interests are in the UAE, judged on work, family, social ties and where the person's property is managed (Article 4; Ministerial Decision No. 27 of 2023, Article 2).", MD27),
+        ("Counting days", "Every day or part of a day in the UAE counts, and the days need not be consecutive. Days spent in the UAE only because of exceptional circumstances may be disregarded (Articles 3 and 4).", MD27),
+        ("Treaty certificates", "Where a treaty has its own residence rules, those apply for that treaty (Article 6). An individual always needs a passport for a treaty certificate.", FTA_TRC),
+        ("Period covered", "One tax period, or any 12 months you choose: current or past, never a future period and never more than 12 months.", FTA_TRC),
+        ("When to apply", "A company can apply three months into the period or any time after it ends. An individual can apply as soon as the residency test is met.", FTA_TRC),
+        ("FTA fees", "AED 50 to submit, then AED 500 with a Corporate Tax TRN, or without one AED 1,000 for an individual and AED 1,750 for a company. AED 250 for each printed copy. Paid in full before submitting and not refunded if rejected.", FTA_TRC),
+        ("Timing", "About 10 minutes to submit. The FTA decides within 10 business days of a complete application, and sends a printed copy within 5 business days of the fee being paid.", FTA_TRC),
+        ("Tax groups", "A Corporate Tax group is not itself resident. Each member applies on its own, and the group's TRN gives no discount.", FTA_TRC),
+        ("Commercial Activity Certificate", "A separate certificate on the same service, for a business with an active VAT TRN: a request letter, AED 500 for the review, valid for one year from the date you choose.", FTA_TRC),
+        ("Checking a certificate", "Each certificate carries a barcode that opens the FTA's verification page.", FTA_TRC),
+    ]
+    docs = [
+        ("Individual: 183 days or more", "Emirates ID, or a passport with an entry and exit report from the Federal Authority for Identity and Citizenship or a local government entity."),
+        ("Individual: 90 to 182 days", "Emirates ID and passport with an official entry and exit report, and proof of a job or business in the UAE or of a permanent place of residence here."),
+        ("Individual: main home in the UAE", "Emirates ID and passport with the entry and exit report, proof of your financial and personal interests and usual residence in the UAE, and proof of income if applicable."),
+        ("Individual: treaty certificate", "Emirates ID and passport with the entry and exit report, proof of UAE income or salary if applicable, and anything else the treaty requires."),
+        ("Company", "Valid trade licence and lease agreement, certificate of incorporation, memorandum of association (certified for a treaty certificate), Corporate Tax TRN if you have one, the authorised signatory's Emirates ID and passport with proof of authorisation, and proof of effective management and control in the UAE where applicable."),
+    ]
+    steps = [
+        ("Log in to EmaraTax", "Use your existing EmaraTax account or create one. Under other services, choose Tax Residency Certificate."),
+        ("Pick the TRN and type", "Select your Corporate Tax TRN if you have one, or No Tax Registration Number. Then choose a treaty certificate, and the country, or one for other purposes."),
+        ("Choose the period", "Select the tax period or 12-month period the certificate should cover."),
+        ("Upload the documents", "Add the documents for your case. Request printed copies or the stamping of a foreign form here too."),
+        ("Pay and submit", "Pay the submission and review fees in full, then submit the application."),
+        ("Download the certificate", "Once approved, download it from the Tax Residency Certificate platform. It is also emailed to you, and printed copies arrive by courier."),
+    ]
+    faq = [
+        ("How much does a tax residency certificate cost in the UAE?", "AED 50 to submit the application, plus a review fee: AED 500 if you have a Corporate Tax TRN, otherwise AED 1,000 for an individual and AED 1,750 for a company. Each printed copy costs AED 250. The fees are not refunded if the application is rejected."),
+        ("How long does it take to get a UAE tax residency certificate?", "The FTA decides within 10 business days of receiving a complete application. A printed copy follows within 5 business days of paying for it, and stamping a foreign country's form within 10 business days of receiving it."),
+        ("Who can get a UAE tax residency certificate?", "Individuals who meet one of the residency tests (183 days in the UAE, 90 days with residence and ties, or a main home and centre of interests here), and companies set up under UAE law for at least 12 months."),
+        ("Can I get a tax residency certificate with less than 183 days in the UAE?", "Yes, with 90 days or more if you are a UAE or GCC national or hold a UAE residence permit, and you have a permanent place of residence or a job or business in the UAE. Or if your usual residence and centre of financial and personal interests are in the UAE."),
+        ("Can a free zone company get a tax residency certificate?", "Yes, a company set up in a UAE free zone is tax resident under Cabinet Decision No. 85 of 2022, once it has existed for 12 months. Branches of foreign companies and offshore companies cannot get one."),
+        ("Can a new company apply?", "Not until it has been incorporated or established for at least 12 months. After that, it can apply three months into a period or any time after the period ends."),
+        ("How long is a UAE tax residency certificate valid?", "It covers the tax period or 12-month period you select, which must be current or past. For a later period you apply again."),
+        ("Do I need a Corporate Tax TRN to apply?", "No, but having one lowers the review fee to AED 500 and fills in your details. For a treaty certificate, the other country may expect you to be registered for Corporate Tax."),
+        ("Can the FTA stamp a form from another country?", "Yes, at no extra fee. The form must be completed and signed by you (and stamped, for a company), and cover the same period and country as the certificate application."),
+        ("Which countries have a tax treaty with the UAE?", "The Ministry of Finance lists the UAE's treaties on its International Treaties Dashboard. A treaty certificate is issued only for a treaty that is in effect."),
+        ("What is a Commercial Activity Certificate?", "A separate certificate from the same FTA service for businesses with an active VAT TRN. It needs a request letter, the review costs AED 500, and it is valid for one year from the date you choose."),
+    ]
+    ld = {"@context": "https://schema.org", "@graph": [
+        org_node(),
+        {"@type": "WebApplication", "@id": f"{canonical}#app", "name": "UAE Tax Residency Certificate check", "url": canonical,
+         "description": TRC["card"], "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in a web browser)",
+         "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AED"}, "provider": {"@id": ORG_ID}},
+        {"@type": "HowTo", "@id": f"{canonical}#howto", "name": "How to apply for a UAE Tax Residency Certificate",
+         "step": [{"@type": "HowToStep", "position": i, "name": n, "text": s} for i, (n, s) in enumerate(steps, 1)]},
+        breadcrumbs_ld([("Home", f"{SITE}/"), ("Tax Residency Certificate", canonical)]),
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+    ]}
+    doc_cards = "\n".join(f'          <li class="incl"><h3>{e(h)}</h3><p>{e(d)}</p></li>' for h, d in docs)
+    step_items = "\n".join(f"          <li><h3>{e(h)}</h3><p>{e(d)}</p></li>" for h, d in steps)
+    ctas = """          <a class="btn btn-gold" href="#check" data-magnetic>Check fees and eligibility <span aria-hidden="true">&darr;</span></a>
+          <a class="btn btn-ghost-light" href="/services/corporate-tax-uae/" data-magnetic>Corporate Tax services</a>"""
+    inner = f"""
+    <section class="section" id="check" aria-labelledby="check-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>The check</p>
+          <h2 id="check-title" data-reveal="mask">Can you get one, and what will it cost?</h2>
+          <p class="lead" data-reveal>Your answers stay in your browser; nothing is sent or stored.</p>
+        </div>
+        <div class="sv-grid">
+          <form class="ct-card sv-form" id="trc-form" novalidate>
+            <fieldset class="sv-field"><legend>Who is applying?</legend>
+              <label class="sv-pill"><input type="radio" name="who" value="individual" checked /> An individual</label>
+              <label class="sv-pill"><input type="radio" name="who" value="company" /> A company</label>
+            </fieldset>
+            <fieldset class="sv-field"><legend>What is it for?</legend>
+              <label class="sv-pill"><input type="radio" name="purpose" value="treaty" /> A tax treaty</label>
+              <label class="sv-pill"><input type="radio" name="purpose" value="domestic" checked /> Other purposes</label>
+            </fieldset>
+            <fieldset class="sv-field"><legend>Registered for Corporate Tax (have a Corporate Tax TRN)?</legend>
+              <label class="sv-pill"><input type="radio" name="ctTrn" value="yes" /> Yes</label>
+              <label class="sv-pill"><input type="radio" name="ctTrn" value="no" checked /> No</label>
+            </fieldset>
+            <div id="trc-person">
+              <label class="sv-field"><span>Days in the UAE in the 12-month period</span><input name="days" inputmode="numeric" placeholder="e.g. 200" /></label>
+              <label class="sv-check"><input type="checkbox" name="status" /> I am a UAE or GCC national, or hold a UAE residence permit</label>
+              <label class="sv-check"><input type="checkbox" name="tie" /> I have a permanent home, or a job or business, in the UAE</label>
+              <label class="sv-check"><input type="checkbox" name="home" /> My usual home and the centre of my financial and personal interests are in the UAE</label>
+            </div>
+            <div id="trc-company" hidden>
+              <fieldset class="sv-field"><legend>What kind of company?</legend>
+                <label class="sv-pill"><input type="radio" name="kind" value="uae" checked /> UAE mainland or free zone company</label>
+                <label class="sv-pill"><input type="radio" name="kind" value="branch" /> Branch of a foreign company</label>
+                <label class="sv-pill"><input type="radio" name="kind" value="offshore" /> Offshore company</label>
+              </fieldset>
+              <fieldset class="sv-field"><legend>Set up at least 12 months ago?</legend>
+                <label class="sv-pill"><input type="radio" name="months12" value="yes" checked /> Yes</label>
+                <label class="sv-pill"><input type="radio" name="months12" value="no" /> No</label>
+              </fieldset>
+            </div>
+            <label class="sv-field"><span>Printed copies wanted (optional)</span><input name="copies" inputmode="numeric" placeholder="0" /></label>
+          </form>
+          <div class="ct-card sv-out" id="trc-result" aria-live="polite">
+            <noscript><p>This check needs JavaScript. The tests, fees and documents it uses are set out below.</p></noscript>
+          </div>
+        </div>
+{biz_strip("Want help with your Tax Residency Certificate?", "We confirm which test you meet, prepare and review the documents and guide the EmaraTax application, so it is not rejected and the fee lost.", "a Tax Residency Certificate", "/services/corporate-tax-uae/", "Corporate Tax services")}      </div>
+    </section>
+{answer_box(TRC_ANSWER)}
+    <section class="section section--white" aria-labelledby="rules-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>The rules</p>
+          <h2 id="rules-title" data-reveal="mask">Eligibility, fees and timing.</h2>
+          <p class="lead" data-reveal>From Cabinet Decision No. 85 of 2022, Ministerial Decision No. 27 of 2023 and the FTA's service card. Checked {e(TRC_CHECKED)}.</p>
+        </div>
+        <dl class="facts-list" data-reveal-stagger>
+{fact_rows(rules)}
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="docs-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Documents</p>
+          <h2 id="docs-title" data-reveal="mask">Documents required for a Tax Residency Certificate.</h2>
+          <p class="lead" data-reveal>The FTA's list for each case (service card, August 2026 update).</p>
+        </div>
+        <ul class="incl-grid" data-reveal-stagger>
+{doc_cards}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--white" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>On EmaraTax</p>
+          <h2 id="steps-title" data-reveal="mask">How to apply, step by step.</h2>
+          <p class="lead" data-reveal>Treaty partners are listed on the <a class="u-link" href="{MOF_TREATIES[1]}" target="_blank" rel="noopener">Ministry of Finance treaties dashboard<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+        </div>
+        <ol class="guide-steps" data-reveal-stagger>
+{step_items}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Questions</p>
+          <h2 id="faq-title" data-reveal="mask">Common questions, answered.</h2>
+        </div>
+        <div class="faq-list" data-reveal-stagger>
+{faq_html(faq)}
+        </div>
+      </div>
+    </section>
+    <script type="module" src="/assets/js/trc.js"></script>
+"""
+    body = resource_shell(
+        "UAE Tax Residency Certificate: Fees, Eligibility & Documents | Accuminds",
+        "Who qualifies for a UAE Tax Residency Certificate, what the FTA charges (AED 50 plus AED 500 to 1,750), the documents and the EmaraTax steps. Free check, with sources.",
+        canonical, ld, "Free tool · Tax residency", "UAE Tax Residency Certificate: eligibility, fees and documents",
+        "Check whether you qualify, what the FTA will charge and which documents to upload, for individuals and companies.",
+        ctas, inner, "a Tax Residency Certificate")
+    out = ROOT / TRC["path"].strip("/") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(body, encoding="utf-8")
     return out
@@ -2733,7 +2930,7 @@ def sitemap():
             + [guide_url()] + [guide_url(g["slug"]) for g in GUIDES]
             + [f"{SITE}{CT_CHECK['path']}", f"{SITE}{MIS_TEMPLATE['path']}", f"{SITE}{SV_CHECK['path']}", f"{SITE}{TRN_CHECK['path']}", f"{SITE}{VAT_REG['path']}", f"{SITE}{CT_REG['path']}"]
             + [f"{SITE}{GRATUITY['path']}", f"{SITE}{LEAVE['path']}", f"{SITE}{SETTLEMENT['path']}"]
-            + [f"{SITE}{VAT_CALC['path']}", f"{SITE}{CT_RETURN['path']}", f"{SITE}{PRIVACY['path']}"]
+            + [f"{SITE}{VAT_CALC['path']}", f"{SITE}{CT_RETURN['path']}", f"{SITE}{TRC['path']}", f"{SITE}{PRIVACY['path']}"]
             + [pint_url()] + [pint_url(t["slug"]) for t in PINT_TOPICS])
     rows = "\n".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>" for u in urls)
     (ROOT / "sitemap.xml").write_text(
@@ -2765,6 +2962,7 @@ def llms_txt():
               f"- [{TRN_CHECK['name']}]({SITE}{TRN_CHECK['path']}): {TRN_CHECK['card']} The format check runs in the browser; nothing is sent.",
               f"- [{VAT_CALC['name']}]({SITE}{VAT_CALC['path']}): {VAT_CALC['card']} Runs in the browser; nothing is sent.",
               f"- [{CT_RETURN['name']}]({SITE}{CT_RETURN['path']}): {CT_RETURN['card']} Runs in the browser; nothing is sent.",
+              f"- [{TRC['name']}]({SITE}{TRC['path']}): {TRC['card']} Runs in the browser; nothing is sent.",
               f"- [{GRATUITY['name']}]({SITE}{GRATUITY['path']}): {GRATUITY['card']} Runs in the browser; nothing is sent.",
               f"- [{LEAVE['name']}]({SITE}{LEAVE['path']}): {LEAVE['card']} Runs in the browser; nothing is sent.",
               f"- [{SETTLEMENT['name']}]({SITE}{SETTLEMENT['path']}): {SETTLEMENT['card']} Runs in the browser; nothing is sent."]
@@ -2790,7 +2988,7 @@ def refresh_home_footer():
 if __name__ == "__main__":
     written = [hub_page()] + [service_page(s) for s in SERVICES] + [tools_hub(), guides_hub()] + [guide_page(g) for g in GUIDES]
     written += [mis_template_page(), ct_check_page(), supplier_check_page(), trn_page(), vat_registration_page(), ct_registration_page()]
-    written += [gratuity_page(), gratuity_embed_page(), leave_page(), settlement_page(), vat_calculator_page(), ct_return_page(), privacy_page()]
+    written += [gratuity_page(), gratuity_embed_page(), leave_page(), settlement_page(), vat_calculator_page(), ct_return_page(), trc_page(), privacy_page()]
     written += [pint_hub_page()] + [pint_topic_page(t) for t in PINT_TOPICS]
     sitemap()
     llms_txt()

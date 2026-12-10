@@ -483,13 +483,17 @@ def service_page(s):
         rows = "\n".join(
             f"""          <div class="fact-row"><dt>{e(t)}</dt><dd>{e(d)} <a class="fact-src u-link" href="{e(src[1])}" target="_blank" rel="noopener">{e(src[0])}<span class="sr-only"> (opens in a new tab)</span></a></dd></div>"""
             for t, d, src in s["facts"])
+        guides = ""
+        if s.get("guides"):
+            links = [f'<a class="u-link" href="{p}">{e(l)}</a>' for l, p in s["guides"]]
+            guides = " Free guides: " + (", ".join(links[:-1]) + " and " + links[-1] if len(links) > 1 else links[0]) + "."
         facts_section = f"""
     <section class="section" aria-labelledby="facts-title">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow" data-reveal>Key facts</p>
           <h2 id="facts-title" data-reveal="mask">The rules, in brief.</h2>
-          <p class="lead" data-reveal>From official UAE sources, last reviewed {e(REVIEWED)}. Rules change, so we confirm what applies to your business before acting.</p>
+          <p class="lead" data-reveal>From official UAE sources, last reviewed {e(REVIEWED)}. Rules change, so we confirm what applies to your business before acting.{guides}</p>
         </div>
         <dl class="facts-list" data-reveal-stagger>
 {rows}
@@ -2222,7 +2226,7 @@ def ct_registration_page():
         <div class="section-head">
           <p class="eyebrow" data-reveal>On EmaraTax</p>
           <h2 id="steps-title" data-reveal="mask">Four steps to register.</h2>
-          <p class="lead" data-reveal>Registering for VAT as well? See <a class="u-link" href="{VAT_REG["path"]}">VAT registration in the UAE</a>.</p>
+          <p class="lead" data-reveal>Registering for VAT as well? See <a class="u-link" href="{VAT_REG["path"]}">VAT registration in the UAE</a>. Once registered, your Corporate Tax TRN also lowers the FTA fee for a <a class="u-link" href="{TRC["path"]}">Tax Residency Certificate</a>.</p>
         </div>
         <ol class="guide-steps" data-reveal-stagger>
 {step_items}

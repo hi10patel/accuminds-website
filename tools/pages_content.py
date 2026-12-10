@@ -158,6 +158,9 @@ SERVICES = [
             ("Audited statements", "Audited financial statements are required for businesses with revenue above AED 50 million and for Qualifying Free Zone Persons (Ministerial Decision No. 84 of 2025).", ("Ministerial Decision No. 84 of 2025", "https://mof.gov.ae/wp-content/uploads/2025/04/Ministerial-Decision-No.-84-of-2025-on-Audited-Financial-Statements.pdf")),
         ],
         "prices": [("Corporate Tax registration", 500, "one-time"), ("Corporate Tax return", 1500, "per year")],
+        "guides": [("Corporate Tax registration deadline", "/corporate-tax-registration-uae/"),
+                   ("Corporate Tax return deadline", "/corporate-tax-return-uae/"),
+                   ("UAE Tax Residency Certificate", "/tax-residency-certificate-uae/")],
         "faq": [
             ("How much does Corporate Tax filing cost?",
              "Corporate Tax registration starts from AED 500, and preparing and filing the annual Corporate Tax return from AED 1,500. The final fee depends on the size of the business and the adjustments needed, and is fixed in writing after a free call."),

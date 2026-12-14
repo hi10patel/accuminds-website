@@ -506,6 +506,10 @@ def service_page(s):
         rows = "\n".join(
             f'          <div class="fact-row"><dt>{e(n)}</dt><dd>{"From AED " + format(v, ",") + " " + e(b) if v is not None else e(b[:1].upper() + b[1:])}</dd></div>'
             for n, v, b in s["prices"])
+        sample = ""
+        if s.get("sample"):
+            label, href = s["sample"]
+            sample = f'\n        <p class="fees-sample" data-reveal><a class="u-link" href="{href}">{e(label)}</a>, for a fictional company: the scores, gaps and dated plan you receive.</p>'
         prices_section = f"""
     <section class="section" aria-labelledby="fees-title">
       <div class="container">
@@ -516,7 +520,7 @@ def service_page(s):
         </div>
         <dl class="facts-list" data-reveal-stagger>
 {rows}
-        </dl>
+        </dl>{sample}
       </div>
     </section>"""
 

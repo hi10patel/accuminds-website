@@ -1151,3 +1151,19 @@ main { counter-reset: chapter; }
   }
 }
 .motion-paused *, .motion-paused *::before, .motion-paused *::after { animation-play-state: paused !important; }
+
+/* Free e-invoice checker strip, under the service cards on the homepage */
+.checker-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px 40px;
+  margin-top: 28px; padding: 28px 32px;
+  background: linear-gradient(180deg, rgba(201, 151, 43, 0.10), rgba(201, 151, 43, 0.03));
+  border: 1px solid rgba(201, 151, 43, 0.35); border-radius: var(--radius-lg);
+}
+.checker-strip-copy { max-width: 62ch; }
+.checker-strip .eyebrow { margin-bottom: 8px; }
+.checker-strip h3 { font-size: var(--fs-h3); letter-spacing: -0.01em; color: var(--ink-900); }
+.checker-strip p:not(.eyebrow) { margin-top: 8px; color: var(--ink-700); font-size: 0.9375rem; line-height: 1.55; }
+.checker-strip .btn { flex-shrink: 0; }
+@media (max-width: 760px) {
+  .checker-strip { flex-direction: column; align-items: flex-start; padding: 24px; }
+}

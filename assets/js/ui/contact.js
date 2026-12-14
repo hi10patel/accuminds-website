@@ -3,11 +3,44 @@
 //         otherwise opens the visitor's email app with the message filled in.
 //   "Discuss this" links ([data-service]) pre-select the service and tailor
 //   the WhatsApp greeting.
+//   Visitors arriving from an e-invoicing page (checker, service page, guides),
+//   or with ?service=e-invoicing, find E-Invoicing already selected.
+//   The hidden source_page field tells us where the enquiry started: the page
+//   on this site they came from, or the other site's name, plus any utm_source.
 //   Floating WhatsApp button: small screens, every page, shown after the hero
 //   and hidden while the contact section or closing call-to-action is on screen.
 
 const EMAIL = 'info@accumindsconsulting.ae';
 const DEFAULT_TOPIC = 'my accounting and compliance needs';
+// Referrer path pattern -> service to pre-select.
+const SERVICE_FROM_PAGE = [[/e-invoic/i, 'E-Invoicing']];
+
+const slug = (text) => text.toLowerCase().replace(/&amp;|&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function referrerUrl() {
+  try { return document.referrer ? new URL(document.referrer) : null; } catch { return null; }
+}
+
+function sourcePage() {
+  const ref = referrerUrl();
+  const from = !ref ? 'direct' : ref.origin === location.origin ? ref.pathname : ref.hostname;
+  const utm = new URLSearchParams(location.search).get('utm_source');
+  return (utm ? `${from} (utm_source=${utm})` : from).slice(0, 200);
+}
+
+function serviceFromVisit(select) {
+  const wanted = new URLSearchParams(location.search).get('service');
+  if (wanted) {
+    const match = [...select.options].find((o) => o.value && slug(o.value) === slug(wanted));
+    if (match) return match.value;
+  }
+  const ref = referrerUrl();
+  if (ref && ref.origin === location.origin) {
+    const hit = SERVICE_FROM_PAGE.find(([pattern]) => pattern.test(ref.pathname));
+    if (hit) return hit[1];
+  }
+  return '';
+}
 
 export function initContact(motion) {
   const form = document.getElementById('contact-form');
@@ -29,6 +62,15 @@ export function initContact(motion) {
   form?.elements.service.addEventListener('change', (e) => {
     setWhatsAppTopic(e.target.value === 'Something else' ? DEFAULT_TOPIC : e.target.value);
   });
+
+  if (form) {
+    const preset = serviceFromVisit(form.elements.service);
+    if (preset && !form.elements.service.value) {
+      form.elements.service.value = preset;
+      setWhatsAppTopic(preset);
+    }
+    if (form.elements.source_page) form.elements.source_page.value = sourcePage();
+  }
 
   if (form) initForm(form, motion);
   initFloatingButton();

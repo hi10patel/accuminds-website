@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<!--
+  Source for assets/downloads/accuminds-einvoicing-readiness-sample-report.pdf (A4).
+  A SAMPLE of the report delivered with the AED 2,500 e-invoicing readiness assessment.
+  The company, figures and findings are fictional; the rules, dates and penalties are real:
+    - Ministry of Finance, UAE Electronic Invoicing Guidelines v2.1 (25 November 2026)
+    - PINT AE Billing 1.0.4 business rules (same references as tools/guides_content.py)
+    - Cabinet Decision No. 173 of 2026 (penalties)
+  Render, from the repo root, with `npm run serve` running:
+    chrome --headless=new --no-pdf-header-footer --print-to-pdf=assets/downloads/accuminds-einvoicing-readiness-sample-report.pdf
+      http://localhost:4173/tools/einvoicing-sample-report.html
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
+  <title>Sample: E-Invoicing Readiness Assessment</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" />
+  <style>
+    @page { size: A4; margin: 14mm 14mm 16mm; }
+    :root { --navy: #1A2E4A; --gold: #C9972B; --teal: #0D8A7F; --ink: #2a3442; --muted: #5b6778; --line: #e3ddd2; --sand: #f7f5f1;
+      --red: #b3372b; --red-bg: #f8e4e1; --amber: #8a6a1e; --amber-bg: #f3ecdc; --green: #0b6b62; --green-bg: #e3f1ef; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { font-family: 'Plus Jakarta Sans', Arial, sans-serif; color: var(--ink); font-size: 9.2pt; line-height: 1.45;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 3px solid var(--navy); position: relative; }
+    header::after { content: ''; position: absolute; left: 0; bottom: -3px; width: 26%; height: 3px; background: var(--gold); }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 118px; margin: -10px -6px -10px -10px; }
+    .brand b { display: block; font-size: 13.5pt; font-weight: 800; color: var(--navy); }
+    .brand small { display: block; font-size: 7pt; font-weight: 800; letter-spacing: 0.16em; color: var(--gold); }
+    .meta { text-align: right; font-size: 7.6pt; color: var(--muted); line-height: 1.6; }
+    .meta b { color: var(--navy); }
+    .stamp { display: inline-block; margin-bottom: 3px; padding: 2px 8px; border: 1.5px solid var(--red); border-radius: 4px; color: var(--red);
+      font-size: 7.4pt; font-weight: 800; letter-spacing: 0.16em; }
+    h1 { margin: 16px 0 2px; font-size: 19pt; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; }
+    .sub { margin: 0 0 12px; font-size: 8.6pt; color: var(--muted); }
+    .sub b { color: var(--navy); }
+    .intro { margin: 0 0 14px; padding: 10px 14px; border-left: 3px solid var(--gold); background: var(--sand); font-size: 8.8pt; }
+    h2 { display: flex; align-items: center; gap: 9px; margin: 16px 0 8px; font-size: 11.5pt; font-weight: 800; color: var(--navy); break-after: avoid; }
+    h2 i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: var(--navy); color: #fff; font-style: normal; font-size: 9pt; }
+    h3 { margin: 12px 0 5px; font-size: 7.6pt; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); break-after: avoid; }
+    p { margin: 0 0 7px; }
+    b { color: var(--navy); }
+    .tiles { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: 8px; margin: 0 0 10px; }
+    .tile { padding: 9px 11px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+    .tile small { display: block; font-size: 6.8pt; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .tile strong { display: block; margin-top: 2px; font-size: 15pt; font-weight: 800; color: var(--navy); line-height: 1.15; }
+    .tile span { display: block; font-size: 7.6pt; color: var(--muted); }
+    .tile--score { background: var(--navy); border-color: var(--navy); }
+    .tile--score small, .tile--score span { color: #c9d2e0; }
+    .tile--score strong { color: #e8c56f; font-size: 20pt; }
+    .bar { height: 6px; margin: 6px 0 3px; border-radius: 3px; background: rgba(255,255,255,0.18); overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 72%; background: var(--gold); }
+    ol.actions { margin: 0; padding: 0; list-style: none; counter-reset: a; }
+    ol.actions li { position: relative; padding: 0 0 6px 24px; counter-increment: a; break-inside: avoid; }
+    ol.actions li::before { content: counter(a); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 16px; height: 16px;
+      border-radius: 50%; background: var(--gold); color: #fff; font-size: 7.4pt; font-weight: 800; }
+    table { width: 100%; border-collapse: collapse; font-size: 8pt; }
+    th, td { border: 1px solid var(--line); padding: 6px 7px; text-align: left; vertical-align: top; }
+    th { background: var(--sand); color: var(--navy); font-weight: 800; font-size: 7.4pt; letter-spacing: 0.02em; }
+    tr { break-inside: avoid; }
+    td.num { text-align: right; white-space: nowrap; }
+    .ref { color: var(--muted); font-size: 7pt; }
+    .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 6.6pt; font-weight: 800; letter-spacing: 0.04em; white-space: nowrap; }
+    .pass { background: var(--green-bg); color: var(--green); }
+    .high { background: var(--red-bg); color: var(--red); }
+    .med { background: var(--amber-bg); color: var(--amber); }
+    .low { background: #e8edf4; color: #3c5274; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card { padding: 10px 12px; border: 1px solid var(--line); border-radius: 7px; break-inside: avoid; }
+    .card h3 { margin-top: 0; }
+    .card p:last-child { margin-bottom: 0; }
+    .box { margin-top: 10px; padding: 10px 13px; border: 1.3px dashed var(--gold); border-radius: 7px; break-inside: avoid; }
+    .box h3 { margin-top: 0; color: #a3781e; }
+    .scope { margin-top: 12px; padding: 12px 14px; border-radius: 7px; background: var(--navy); color: #fff; font-size: 8.6pt; break-inside: avoid; }
+    .scope h2 { margin: 0 0 5px; color: #fff; font-size: 10pt; }
+    .scope p { margin: 0 0 5px; }
+    .scope b { color: #e8c56f; }
+    footer { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 7pt; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; }
+    footer b { color: var(--navy); }
+    .page { break-before: page; }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="../assets/img/hero-mark-640.webp" alt="" />
+      <div><b>Accuminds Consulting FZCO</b><small>FTA COMPLIANCE · ACCOUNTING · CFO ADVISORY</small></div>
+    </div>
+    <div class="meta"><span class="stamp">SAMPLE REPORT</span><br /><b>E-Invoicing Readiness Assessment</b><br />Ref: AC/EINV/SAMPLE · December 2026</div>
+  </header>
+
+  <h1>E-Invoicing Readiness Assessment</h1>
+  <p class="sub">Prepared for <b>Example Trading LLC</b>, a fictional company · Based on the Ministry of Finance e-invoicing guidelines v2.1 (25 November 2026) and PINT AE Billing 1.0.4</p>
+
+  <p class="intro"><b>This is a sample.</b> The company, its figures and the findings are made up, to show what you receive with our AED 2,500 readiness assessment. The rules, dates and penalties quoted are real. Your own report is based on your invoices, your accounting system and your customers, and is delivered 5 to 7 business days after we receive your data.</p>
+
+  <h2><i>1</i>Summary</h2>
+  <div class="tiles">
+    <div class="tile tile--score"><small>Readiness score</small><strong>72%</strong><div class="bar"><i></i></div><span>18 of 25 critical checks passed</span></div>
+    <div class="tile"><small>Revenue band</small><strong>Below AED 50m</strong><span>From the last financial year</span></div>
+    <div class="tile"><small>Appoint an ASP by</small><strong>31 Mar 2027</strong><span>Accredited Service Provider</span></div>
+    <div class="tile"><small>Go live by</small><strong>1 Jul 2027</strong><span>Mandatory e-invoicing date</span></div>
+  </div>
+  <p>Example Trading can meet its deadlines comfortably if it starts the data clean-up now. Its accounting system already holds most of the data an e-invoice needs. <b>Seven gaps</b> need fixing before go-live: <span class="tag high">3 HIGH</span> <span class="tag med">3 MEDIUM</span> <span class="tag low">1 LOW</span>. None needs a new accounting system. Most are fixed in the customer master and in how credit notes and recharges are raised.</p>
+
+  <h3>The five actions that matter most</h3>
+  <ol class="actions">
+    <li><b>Add missing TRNs to 31 VAT-registered customers</b> in the customer master, and check the rest against their certificates.</li>
+    <li><b>Make every credit note reference the original invoice.</b> Neither sample credit note did.</li>
+    <li><b>Split recharged costs from exports.</b> Both are coded as zero-rated today; recharges outside the scope of VAT need category O.</li>
+    <li><b>Add the beneficiary to free zone invoices,</b> the party that actually receives the goods or services.</li>
+    <li><b>Shortlist two or three ASPs that connect to your system</b> and appoint one well before 31 March 2027.</li>
+  </ol>
+
+  <h2><i>2</i>What we reviewed</h2>
+  <div class="cols">
+    <div>
+      <table>
+        <tr><th style="width:46%">Item</th><th>Example Trading</th></tr>
+        <tr><td>Accounting system</td><td>Desktop accounting software, one company file</td></tr>
+        <tr><td>Sales invoices a month</td><td>About 180</td></tr>
+        <tr><td>Purchase invoices a month</td><td>About 120</td></tr>
+        <tr><td>Documents sampled</td><td>10 sales invoices, 2 credit notes</td></tr>
+        <tr><td>Customer master</td><td>214 customers</td></tr>
+        <tr><td>VAT group</td><td>No</td></tr>
+        <tr><td>EmaraTax admin</td><td>Finance manager</td></tr>
+      </table>
+    </div>
+    <div>
+      <table>
+        <tr><th>Sales by customer type</th><th style="width:22%" class="num">Share</th></tr>
+        <tr><td>UAE VAT-registered businesses</td><td class="num">62%</td></tr>
+        <tr><td>Foreign customers (exports)</td><td class="num">18%</td></tr>
+        <tr><td>Free zone companies</td><td class="num">14%</td></tr>
+        <tr><td>UAE businesses not registered for VAT</td><td class="num">6%</td></tr>
+      </table>
+      <p class="muted" style="margin-top:7px;font-size:7.8pt">Every one of these is in scope. E-invoicing covers business and government customers whether or not they are registered for VAT, and exports too.</p>
+    </div>
+  </div>
+
+  <section class="page">
+  <h2><i>3</i>Field-by-field results</h2>
+  <p>We check your invoice data against the PINT AE business rules. The full report lists all 25 critical checks; this sample shows the main ones.</p>
+  <table>
+    <tr><th style="width:17%">Check</th><th style="width:9%">Result</th><th style="width:33%">What we found</th><th style="width:31%">Fix</th><th style="width:10%">Owner</th></tr>
+    <tr><td><b>Your TRN</b><br /><span class="ref">IBR-132-AE</span></td><td><span class="tag pass">PASS</span></td><td>15 digits, starting with 1 and ending with 03, as on the VAT certificate.</td><td>None.</td><td>–</td></tr>
+    <tr><td><b>Customer TRNs</b><br /><span class="ref">IBR-103-AE</span></td><td><span class="tag high">HIGH</span></td><td>31 VAT-registered customers have no TRN in the master. A TRN is mandatory on reverse charge lines and is needed to identify UAE customers.</td><td>Collect TRNs and add them to the customer master; block new customers without one.</td><td>Finance</td></tr>
+    <tr><td><b>VAT category per line</b><br /><span class="ref">IBR-139-AE, IBR-145-AE</span></td><td><span class="tag high">HIGH</span></td><td>Exports and recharged costs share one zero-rated ledger. Recharges outside the scope of VAT must carry category O, not Z.</td><td>Create separate ledgers or tax codes for Z and O, and map each to its PINT AE category.</td><td>Finance, Accuminds</td></tr>
+    <tr><td><b>Credit notes</b><br /><span class="ref">IBR-055-AE</span></td><td><span class="tag high">HIGH</span></td><td>Neither sample credit note quotes the original invoice number.</td><td>Make the original invoice reference a required field on every credit note (types 381 and 81).</td><td>Finance, IT</td></tr>
+    <tr><td><b>Item name and description</b><br /><span class="ref">IBR-025, IBR-125-AE</span></td><td><span class="tag med">MEDIUM</span></td><td>About 40% of invoice lines show an item code only.</td><td>Fill in a name and a description for each item in the item master.</td><td>Finance</td></tr>
+    <tr><td><b>Addresses</b><br /><span class="ref">IBR-128-AE, IBR-143-AE, IBR-144-AE</span></td><td><span class="tag med">MEDIUM</span></td><td>The emirate is typed freely ("Dubai", "Dxb", blank) for 58 customers.</td><td>Map each to its emirate code: AUH, DXB, SHJ, UAQ, FUJ, AJM or RAK.</td><td>Finance</td></tr>
+    <tr><td><b>Foreign-currency invoices</b><br /><span class="ref">IBR-159-AE, IBR-175-AE</span></td><td><span class="tag med">MEDIUM</span></td><td>USD invoices to UAE customers show the exchange rate but not the VAT total in AED.</td><td>Add the VAT total in AED to the invoice template.</td><td>IT</td></tr>
+    <tr><td><b>Line VAT amounts</b><br /><span class="ref">IBR-162-AE, IBR-165-AE</span></td><td><span class="tag pass">PASS</span></td><td>VAT is carried per line, and is zero on zero-rated lines.</td><td>None.</td><td>–</td></tr>
+  </table>
+
+  <h2><i>4</i>Special cases in your invoices</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Exports (18% of sales)</h3>
+      <p>Export invoices must also be e-invoices. Where a foreign customer has no Peppol ID, the invoice goes to the predefined endpoint <b>0235:9900000099</b>, so it can still be issued and reported. Use the export transaction type only where the export conditions are met, not just because the customer is abroad.</p>
+    </div>
+    <div class="card">
+      <h3>Free zone customers (14% of sales) <span class="tag low">LOW</span></h3>
+      <p>Where the customer is a free zone entity, the e-invoice also needs the details of the beneficiary. Example Trading's template has no beneficiary field today; 30 customers are affected.</p>
+    </div>
+    <div class="card">
+      <h3>Purchase invoices</h3>
+      <p>The same ASP receives your suppliers' e-invoices, about 120 a month. Agree how they reach your accounts, and who checks them before posting.</p>
+    </div>
+    <div class="card">
+      <h3>Records</h3>
+      <p>Keep e-invoices and their data for five years after the tax period. Since 1 October 2026 they no longer have to be stored inside the UAE.</p>
+    </div>
+  </div>
+  </section>
+
+  <section class="page">
+  <h2><i>5</i>Your plan to go-live</h2>
+  <table>
+    <tr><th style="width:18%">When</th><th>Step</th><th style="width:24%">Who</th></tr>
+    <tr><td><b>January 2027</b></td><td>Fix the customer master: TRNs, emirate codes, free zone beneficiaries. Fix item names and descriptions.</td><td>Example Trading finance</td></tr>
+    <tr><td><b>January 2027</b></td><td>Separate zero-rated and out-of-scope tax codes; make credit notes reference the original invoice; add the AED VAT total for foreign-currency invoices.</td><td>Finance and IT, with Accuminds</td></tr>
+    <tr><td><b>February 2027</b></td><td>Shortlist ASPs that connect to your system, compare pricing and support, sign the contract.</td><td>Example Trading, with Accuminds</td></tr>
+    <tr><td><b>By 31 March 2027</b></td><td>Appoint the ASP in EmaraTax and finish onboarding. Your TIN is the first 10 digits of your TRN; your Peppol ID is 0235 followed by your TIN.</td><td>EmaraTax admin, guided by Accuminds</td></tr>
+    <tr><td><b>April–May 2027</b></td><td>Connect your system to the ASP and map invoice data and VAT categories.</td><td>ASP and IT, with Accuminds</td></tr>
+    <tr><td><b>May–June 2027</b></td><td>Test invoices, credit notes, exports and free zone invoices end to end; test receiving a supplier e-invoice.</td><td>Finance, ASP and Accuminds</td></tr>
+    <tr><td><b>By 1 July 2027</b></td><td>Go live. Agree with the ASP who resolves rejected invoices, and how fast.</td><td>Example Trading and ASP</td></tr>
+  </table>
+
+  <div class="box">
+    <h3>If the deadline is missed</h3>
+    <p style="margin:0 0 6px">Penalties run from your mandatory date: AED 5,000 for not meeting the implementation obligations, then AED 5,000 for each month or part of a month it continues, up to AED 50,000 in any 12 consecutive months (Cabinet Decision No. 173 of 2026). Going live voluntarily before your date carries no penalty risk.</p>
+  </div>
+
+  <div class="scope">
+    <h2>What happens next</h2>
+    <p>You can fix the gaps yourself with this report, or ask us to run the implementation: ASP selection, EmaraTax onboarding, data mapping, testing and go-live support. <b>Implementation is quoted after the assessment</b>, at a fixed fee agreed in writing. ASP fees are separate and paid to the ASP directly.</p>
+    <p>Book a free call: <b>accumindsconsulting.ae</b> · info@accumindsconsulting.ae · WhatsApp +971 50 98 67247</p>
+  </div>
+
+  <footer>
+    <span><b>Accuminds Consulting FZCO</b> · DSO – IFZA, Dubai Silicon Oasis, UAE · info@accumindsconsulting.ae · +971 50 98 67247<br />
+      Check one of your invoices for free: <b>accumindsconsulting.ae/e-invoice-checker</b></span>
+    <span>Sample with a fictional company, for illustration only; not a tax ruling. Sources: Ministry of Finance, UAE Electronic Invoicing Guidelines v2.1 (25 November 2026); PINT AE Billing 1.0.4; Cabinet Decision No. 173 of 2026.</span>
+  </footer>
+  </section>
+</body>
+</html>

@@ -214,6 +214,7 @@ SERVICES = [
             ("No penalties while voluntary", "E-invoicing penalties do not apply to e-invoices issued voluntarily before your mandatory date.", MOF_EINV_GUIDELINES),
         ],
         "prices": [("E-invoicing readiness assessment", 2500, "one-time")],
+        "sample": ("See a sample readiness report (PDF, 3 pages)", "/assets/downloads/accuminds-einvoicing-readiness-sample-report.pdf"),
         "faq": [
             ("How much does e-invoicing readiness support cost?",
              "A readiness assessment starts from AED 2,500, depending on how many invoices you issue each month. Implementation support is quoted after the assessment. Fees charged by your Accredited Service Provider are separate and paid to them directly."),

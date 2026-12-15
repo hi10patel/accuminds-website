@@ -1963,8 +1963,8 @@ def trn_page():
     <script type="module" src="/assets/js/trn-check.js"></script>
 """
     body = resource_shell(
-        "TRN Verification UAE: Check a TRN Number | Accuminds",
-        "How to verify a UAE TRN on the FTA website, with a free format check: 15 digits, starting with 1 and ending with 03. Plus when a TRN must be on a tax invoice.",
+        "TRN Verification UAE: Free Checker and FTA Steps | Accuminds",
+        "Run a free format check on any UAE TRN, then confirm it is live on the FTA website in four steps. See which invoices must show a TRN.",
         canonical, ld, "Free tool · VAT", "TRN verification in the UAE",
         "Check that a TRN has the right format, then confirm it on the FTA website in four steps. Plus when a TRN must appear on a tax invoice.",
         ctas, inner, "VAT and supplier checks")

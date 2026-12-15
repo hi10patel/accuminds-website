@@ -1599,7 +1599,8 @@ def mis_template_page():
     ]}
     cards = "\n".join(f'          <li class="incl"><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in sheets)
     ctas = f"""          <a class="btn btn-gold" href="{MIS_TEMPLATE["file"]}" download data-magnetic>Download free (Excel) <span aria-hidden="true">&darr;</span></a>
-          <a class="btn btn-ghost-light" href="/services/mis-reporting-dubai/" data-magnetic>MIS &amp; reporting service</a>"""
+          <a class="btn btn-ghost-light" href="/services/mis-reporting-dubai/" data-magnetic>MIS &amp; reporting service</a>
+          <p class="download-note" id="download-note" role="status" hidden>Your template is downloading. <a href="#done-for-you">Rather we prepare it for you each month?</a></p>"""
     inner = f"""
     <section class="section" aria-labelledby="inside-title">
       <div class="container">
@@ -1626,6 +1627,17 @@ def mis_template_page():
           <li><h3>Read the variances</h3><p>Start with the biggest variances against budget and the change in receivable and inventory days.</p></li>
           <li><h3>Write the commentary</h3><p>Two or three lines on what changed and why, and the decisions needed. Share the pack within a week of month-end.</p></li>
         </ol>
+        <aside class="checker-strip" id="done-for-you" tabindex="-1" data-reveal aria-labelledby="done-for-you-title">
+          <div class="checker-strip-copy">
+            <p class="eyebrow">Done for you</p>
+            <h3 id="done-for-you-title">Rather not fill it in every month?</h3>
+            <p>We prepare this pack from your books each month: P&amp;L against budget, KPIs, the cash outlook and the commentary, ready shortly after month-end. From AED 1,500 a month, fixed in writing after a free call.</p>
+          </div>
+          <div class="strip-ctas">
+            <a class="btn btn-gold" href="/?service=mis-and-reporting#contact">Ask about monthly MIS <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-whatsapp" href="https://wa.me/971509867247?text=Hello%20Accuminds%2C%20I%20downloaded%20your%20MIS%20template%20and%20would%20like%20you%20to%20prepare%20our%20monthly%20MIS." target="_blank" rel="noopener">WhatsApp us</a>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -1640,6 +1652,7 @@ def mis_template_page():
         </div>
       </div>
     </section>
+    <script type="module" src="/assets/js/mis-template.js"></script>
 """
     body = resource_shell(
         "Monthly MIS Report Format in Excel: Free Download | Accuminds",

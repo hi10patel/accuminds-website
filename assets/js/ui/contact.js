@@ -13,7 +13,7 @@
 const EMAIL = 'info@accumindsconsulting.ae';
 const DEFAULT_TOPIC = 'my accounting and compliance needs';
 // Referrer path pattern -> service to pre-select.
-const SERVICE_FROM_PAGE = [[/e-invoic/i, 'E-Invoicing']];
+const SERVICE_FROM_PAGE = [[/e-invoic/i, 'E-Invoicing'], [/mis-report/i, 'MIS & Reporting']];
 
 const slug = (text) => text.toLowerCase().replace(/&amp;|&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 

@@ -55,7 +55,7 @@ FTA_DEC13 = ("FTA Decision No. 13 of 2026 (unofficial English translation)",
 FTA_VATP048 = ("FTA public clarification VATP048 (11 November 2026)",
                "https://tax.gov.ae/Datafolder/Files/Guides/VAT/PublicClarifications/VATP048%20Verification%20of%20the%20Validity%20and%20Integrity%20of%20Supplies.pdf")
 TRN_CHECK = {"path": "/trn-verification-uae/", "name": "TRN Verification and Format Check",
-             "card": "Check that a UAE TRN has the right format, then confirm it on the FTA website: the steps, and when a TRN must be on a tax invoice."}
+             "card": "Check one UAE TRN or a whole supplier list for the right format, then confirm it on the FTA website: the steps, and when a TRN must be on a tax invoice."}
 TRN_CHECKED = "1 December 2026"
 FTA_HOME = ("FTA website: TRN/TIN verification", "https://tax.gov.ae/en/default.aspx")
 VAT_EXEC_REG = ("UAE Legislation: Cabinet Resolution No. 52 of 2017", "https://uaelegislation.gov.ae/en/legislations/1226")
@@ -1882,6 +1882,7 @@ def trn_page():
         ("Can I check a TRN without logging in to EmaraTax?", "Yes. The TRN/TIN verification on the FTA website is open to anyone and needs only the number and the security code."),
         ("What is the difference between a TRN and a TIN?", "A TRN has 15 digits; the TIN is its first 10 digits (Ministry of Finance e-invoicing guidelines). The FTA's verification accepts either: choose TRN or TIN before you enter the number."),
         ("Must my customer's TRN be on my tax invoice?", "Yes, if the customer is VAT registered and you issue a full tax invoice (Article 59(1)). A simplified tax invoice shows only your own TRN."),
+        ("Can I check several TRNs at once?", "Yes. Paste your supplier list into the list check, one supplier per line, with or without names. It checks the format of up to 500 numbers at once, flags any repeated, and copies the results to Excel. Confirm each right-format TRN on the FTA website."),
         ("What if the TRN is not found or the name does not match?", "Ask the supplier for its VAT registration certificate and a corrected invoice before you claim the input VAT. A tax invoice must show the supplier's TRN (Article 59(1))."),
         ("Does this tool check the FTA register?", "No. It checks the format only, in your browser, and nothing is sent. Only the FTA's own verification confirms that a TRN is registered."),
     ]
@@ -1889,7 +1890,8 @@ def trn_page():
         org_node(),
         {"@type": "WebApplication", "@id": f"{canonical}#app", "name": "UAE TRN format check", "url": canonical,
          "description": TRN_CHECK["card"], "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in a web browser)",
-         "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AED"}, "provider": {"@id": ORG_ID}},
+         "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AED"}, "provider": {"@id": ORG_ID},
+         "featureList": ["Format check for one TRN or TIN", "List check for up to 500 supplier TRNs", "Repeated numbers flagged", "Results copied to Excel or downloaded as CSV"]},
         {"@type": "HowTo", "@id": f"{canonical}#howto", "name": "How to verify a TRN on the FTA website",
          "step": [{"@type": "HowToStep", "position": i, "name": n, "text": t} for i, (n, t) in enumerate([
              ("Open the FTA website", "Go to tax.gov.ae and open TRN/TIN verification at the top of the page."),
@@ -1901,8 +1903,8 @@ def trn_page():
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
     ]}
-    ctas = f"""          <a class="btn btn-gold" href="#check" data-magnetic>Check a TRN <span aria-hidden="true">&darr;</span></a>
-          <a class="btn btn-ghost-light" href="{SV_CHECK["path"]}" data-magnetic>Supplier verification check</a>"""
+    ctas = """          <a class="btn btn-gold" href="#check" data-magnetic>Check a TRN <span aria-hidden="true">&darr;</span></a>
+          <a class="btn btn-ghost-light" href="#bulk" data-magnetic>Check a supplier list <span aria-hidden="true">&darr;</span></a>"""
     inner = f"""
     <section class="section" id="check" aria-labelledby="check-title">
       <div class="container">
@@ -1918,6 +1920,21 @@ def trn_page():
           </form>
           <div class="ct-card sv-out" id="trn-result" aria-live="polite">
             <noscript><p>The format check needs JavaScript. A UAE VAT TRN has 15 digits, starting with 1 and ending with 03.</p></noscript>
+          </div>
+        </div>
+
+        <div class="section-head trn-bulk-head" id="bulk" tabindex="-1">
+          <p class="eyebrow" data-reveal>Supplier list</p>
+          <h2 id="bulk-title" data-reveal="mask">Check a whole supplier list at once.</h2>
+          <p class="lead" data-reveal>Paste the names and TRNs straight from Excel, up to 500 rows. Each number gets a result, repeats are flagged, and the results copy back into Excel. Nothing is sent or stored.</p>
+        </div>
+        <div class="sv-grid">
+          <form class="ct-card sv-form" id="trn-bulk-form" aria-labelledby="bulk-title" novalidate>
+            <label class="sv-field"><span>Supplier names and TRNs</span><textarea name="list" rows="9" autocomplete="off" spellcheck="false" placeholder="ABC Trading LLC, 1XXXXXXXXXXXX03&#10;XYZ General Trading, 1XXXXXXXXXXXX03&#10;1XXXXXXXXXXXX03"></textarea></label>
+            <p class="ct-note">One supplier per line. A name is optional. Columns copied from Excel, commas and spaces all work.</p>
+          </form>
+          <div class="ct-card sv-out" id="trn-bulk-result" aria-live="polite">
+            <noscript><p>The list check needs JavaScript.</p></noscript>
           </div>
         </div>
       </div>
@@ -1936,6 +1953,17 @@ def trn_page():
           <li><h3>Enter the security code</h3><p>Type the code shown in the image and submit.</p></li>
           <li><h3>Compare the result</h3><p>It should match the business named on the invoice. If it is not found or the name differs, ask the supplier for its VAT registration certificate before you claim the input VAT.</p></li>
         </ol>
+        <aside class="checker-strip" id="done-for-you" data-reveal aria-labelledby="done-for-you-title">
+          <div class="checker-strip-copy">
+            <p class="eyebrow">Done for you</p>
+            <h3 id="done-for-you-title">Rather we handle your VAT returns?</h3>
+            <p>We prepare and file your VAT returns from your books, and check the input VAT you can recover before it is claimed, including that supplier invoices show a valid TRN. VAT return filing from AED 750 a quarter, fixed in writing after a free call.</p>
+          </div>
+          <div class="strip-ctas">
+            <a class="btn btn-gold" href="/?service=fta-compliance#contact">Ask about VAT returns <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-whatsapp" href="https://wa.me/971509867247?text=Hello%20Accuminds%2C%20I%20used%20your%20TRN%20check%20and%20would%20like%20help%20with%20our%20VAT%20returns." target="_blank" rel="noopener">WhatsApp us</a>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -1976,10 +2004,10 @@ def trn_page():
     <script type="module" src="/assets/js/trn-check.js"></script>
 """
     body = resource_shell(
-        "TRN Verification UAE: Free Checker and FTA Steps | Accuminds",
-        "Run a free format check on any UAE TRN, then confirm it is live on the FTA website in four steps. See which invoices must show a TRN.",
-        canonical, ld, "Free tool · VAT", "TRN verification in the UAE",
-        "Check that a TRN has the right format, then confirm it on the FTA website in four steps. Plus when a TRN must appear on a tax invoice.",
+        "TRN Check UAE: Free TRN Verification and FTA Steps | Accuminds",
+        "Check one UAE TRN or a whole supplier list free, then confirm it on the FTA website in four steps. Works for 10-digit TINs too.",
+        canonical, ld, "Free tool · VAT", "TRN check and verification in the UAE",
+        "Check one TRN or a whole supplier list for the right format, then confirm it on the FTA website in four steps. Plus when a TRN must appear on a tax invoice.",
         ctas, inner, "VAT and supplier checks")
     out = ROOT / TRN_CHECK["path"].strip("/") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)

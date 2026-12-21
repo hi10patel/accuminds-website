@@ -1122,6 +1122,32 @@ main { counter-reset: chapter; }
 }
 .gr-embed__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0; }
 .gr-embed__row.trn-copy { margin-bottom: 18px; }
+/* List check on /trn-verification-uae/ */
+.trn-bulk-head { margin-top: clamp(48px, 6vw, 80px); scroll-margin-top: calc(var(--header-h) + 16px); }
+.sv-field textarea {
+  width: 100%; min-height: 220px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); resize: vertical;
+  background: rgba(255, 255, 255, 0.04); color: var(--heading); font: inherit; line-height: 1.6;
+}
+.sv-field textarea::placeholder { color: var(--ink-600); }
+#trn-bulk-result { position: static; }
+.trn-table-wrap { max-height: 420px; overflow: auto; margin: 0 0 18px; border: 1px solid var(--line); border-radius: 10px; }
+.trn-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; line-height: 1.45; }
+.trn-table th { position: sticky; top: 0; padding: 9px 12px; text-align: left; font-weight: var(--fw-extrabold); color: var(--gold-300); background: var(--navy-900); border-bottom: 1px solid var(--line); }
+.trn-table td { padding: 8px 12px; border-top: 1px solid var(--line); color: var(--heading); vertical-align: top; }
+.trn-table tbody tr:first-child td { border-top: 0; }
+.trn-cell-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.trn-table .trn-ok { color: #7fd6cc; }
+.trn-table .trn-bad { color: #ffc9c2; }
+.trn-table .trn-tin { color: #e8c56f; }
+.trn-dup { color: var(--ink-700); }
+@media (max-width: 600px) {
+  .trn-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .trn-table tr { display: grid; grid-template-columns: 26px 1fr; gap: 2px 8px; padding: 10px 12px; border-top: 1px solid var(--line); }
+  .trn-table tbody tr:first-child { border-top: 0; }
+  .trn-table td { padding: 0; border: 0; }
+  .trn-table td:first-child { grid-row: 1 / span 3; color: var(--ink-700); }
+  .trn-table td:not(:first-child) { grid-column: 2; }
+}
 .embed-main { padding: 12px; }
 .embed .sv-out { position: static; }
 .embed-credit { margin: 12px 4px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 0.8125rem; color: var(--ink-600); }

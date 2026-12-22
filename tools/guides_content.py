@@ -5,7 +5,7 @@ Same rules as pages_content.py: only state facts we can source, no invented
 claims. Vendor and ASP statuses change: re-check them against the Ministry of
 Finance list and the vendors' own pages on the date in CHECKED, and update it.
 """
-from pages_content import MOF_EINV, MOF_EINV_GUIDE, MOF_EINV_OCT
+from pages_content import MOF_EINV, MOF_EINV_GUIDE, MOF_EINV_OCT, MOF_MD269
 
 CHECKED = "1 December 2026"
 
@@ -27,6 +27,7 @@ DEADLINES = [
     ("Revenue of AED 50 million or more", "The deadline to appoint an Accredited Service Provider was 30 October 2026; if you have not appointed one, do it now. E-invoicing applies from 1 January 2027.", MOF_EINV),
     ("Revenue below AED 50 million", "Appoint an Accredited Service Provider by 31 March 2027; e-invoicing applies from 1 July 2027.", MOF_EINV_GUIDE),
     ("Tax group transactions", "Transactions between members of the same Tax Group are excluded from e-invoicing for 24 months from 1 January 2027 (Ministerial Decision No. 197 of 2026).", MOF_EINV_OCT),
+    ("New exclusions", "Announced 21 December 2026: board members' duties for their board; transactions by individuals who are neither registered nor required to register for VAT; and imports through a VAT-registered import agent with a customs value of AED 1,000 or less, cleared by 30 June 2027. They apply once Ministerial Decision No. 269 of 2026 is published in the Official Gazette.", MOF_MD269),
 ]
 
 CHECKLIST = [

@@ -27,6 +27,8 @@ MOF_EINV = ("Ministry of Finance: e-invoicing amendments (2026)",
 MOF_EINV_GUIDE = ("Ministry of Finance: UAE e-invoicing", "https://mof.gov.ae/en/about-us/initiatives/einvoicing/")
 MOF_EINV_OCT = ("Ministry of Finance: e-invoicing amendments (19 October 2026)",
                 "https://mof.gov.ae/en/news/ministry-of-finance-amends-electronic-invoicing-regulations-to-ease-the-burden-on-businesses/")
+MOF_MD269 = ("Ministerial Decision No. 269 of 2026 (PDF)",
+             "https://mof.gov.ae/wp-content/uploads/2026/12/Ministerial-Decision-No.-269-of-2026-amending-MD-No.-243-of-2025-En.pdf")
 FTA_EINV = ("FTA: UAE e-invoicing", "https://tax.gov.ae/en/content/uae.einvoicing.aspx")
 MOF_EINV_GUIDELINES = ("Ministry of Finance: UAE Electronic Invoicing Guidelines v2.1 (25 November 2026)",
                        "https://mof.gov.ae/wp-content/uploads/2026/10/UAE-Electronic-Invoicing-Guidelines_En.pdf")
@@ -203,12 +205,13 @@ SERVICES = [
             "Finance teams that want to adopt early, voluntarily",
         ],
         "facts": [
-            ("Legal basis", "Ministerial Decisions No. 243 and 244 of 2025, amended by Ministerial Decisions No. 66 and No. 197 of 2026. Providers are accredited under Ministerial Decision No. 168 of 2026, and penalties are set by Cabinet Decision No. 173 of 2026.", MOF_EINV_GUIDELINES),
+            ("Legal basis", "Ministerial Decisions No. 243 and 244 of 2025, amended by Ministerial Decisions No. 66, No. 197 and No. 269 of 2026. Providers are accredited under Ministerial Decision No. 168 of 2026, and penalties are set by Cabinet Decision No. 173 of 2026.", MOF_EINV_GUIDE),
             ("Revenue of AED 50 million or more", "The deadline to appoint an Accredited Service Provider was 30 October 2026; if you have not appointed one, do it now. Implement by 1 January 2027.", MOF_EINV_GUIDELINES),
             ("Revenue below AED 50 million", "Appoint an Accredited Service Provider by 31 March 2027 and implement by 1 July 2027.", MOF_EINV_GUIDELINES),
             ("Government entities", "Appoint an Accredited Service Provider by 31 March 2027 and implement by 1 October 2027.", MOF_EINV_GUIDELINES),
             ("Voluntary adoption", "Businesses may implement e-invoicing voluntarily from 1 July 2026. Business-to-consumer invoices are excluded for now.", FTA_EINV),
             ("Tax group transactions", "Transactions between members of the same Tax Group are excluded from e-invoicing for 24 months from 1 January 2027 (Ministerial Decision No. 197 of 2026).", MOF_EINV_OCT),
+            ("New exclusions announced 21 December 2026", "Board members' duties for their board or its sub-committees; transactions by individuals who are neither registered nor required to register for VAT; and goods imported through a VAT-registered import agent, including the agent's own fees, where the customs value is AED 1,000 or less and the goods are cleared by 30 June 2027. Ministerial Decision No. 269 of 2026 takes effect when it is published in the Official Gazette. It does not change the go-live dates.", MOF_MD269),
             ("Record keeping", "Keep e-invoices, e-credit notes and their data for the period set by the Tax Procedures Law and provide them to the FTA on request. Since 1 October 2026 they no longer have to be stored inside the UAE.", MOF_EINV_OCT),
             ("Penalties", "Cabinet Decision No. 173 of 2026 replaced Cabinet Decision No. 106 of 2025. Not meeting the implementation obligations costs AED 5,000, then AED 5,000 for each month or part of a month it continues, up to AED 50,000 in any 12 consecutive months. There is no longer a penalty for not notifying a system failure, and only one penalty applies where the same business is both issuer and recipient.", MOF_EINV_PENALTIES),
             ("No penalties while voluntary", "E-invoicing penalties do not apply to e-invoices issued voluntarily before your mandatory date.", MOF_EINV_GUIDELINES),
@@ -228,6 +231,10 @@ SERVICES = [
              "Not for now. Business-to-consumer transactions are excluded from the current phase."),
             ("Are transactions within a tax group covered?",
              "Not at first. Ministerial Decision No. 197 of 2026 excludes transactions between members of the same Tax Group from e-invoicing for 24 months from 1 January 2027."),
+            ("Which transactions does Ministerial Decision No. 269 of 2026 exclude?",
+             "Three more: board members' duties for their board or its sub-committees; transactions by individuals who are neither registered nor required to register for VAT; and goods imported through a VAT-registered import agent under Article 50 of the VAT Executive Regulation, including the agent's fees, where the customs value is AED 1,000 or less and the goods are cleared by 30 June 2027. The Ministry of Finance announced it on 21 December 2026, and it takes effect when published in the Official Gazette."),
+            ("Does e-invoicing apply if my company is not registered for VAT?",
+             "Yes, from its go-live date, for sales to businesses and government, unless the transaction itself is excluded. The rules cover any person conducting business in the UAE. The exclusion in Ministerial Decision No. 269 of 2026 is for individuals who are neither registered nor required to register for VAT, not for companies."),
             ("Do e-invoices have to be stored inside the UAE?",
              "No, not since Ministerial Decision No. 197 of 2026, effective 1 October 2026. You must still keep e-invoices, e-credit notes and their data for the period set by the Tax Procedures Law and provide them to the FTA on request."),
             ("What are the penalties for not implementing e-invoicing?",

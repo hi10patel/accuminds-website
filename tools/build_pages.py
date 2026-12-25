@@ -30,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from pages_content import FTA_VAT_REG, FTA_VAT_TOPIC, MOF_EINV_GUIDELINES, REVIEWED, SERVICES  # noqa: E402
+from pages_content import FTA_PENALTIES, TAX_PROCEDURES, VAT_ER, FTA_VAT_REG, FTA_VAT_TOPIC, MOF_EINV_GUIDELINES, REVIEWED, SERVICES  # noqa: E402
 from guides_content import CHECKED, CHECKLIST, DEADLINES, GUIDES, MOF_ASP, PINT_AE, PINT_AE_RULES  # noqa: E402
 from asset_versions import stamp_all  # noqa: E402
 from pint_rules_content import BY_ID as PINT_BY_ID, HUB as PINT_HUB, SPEC_AS_OF, TOPICS as PINT_TOPICS  # noqa: E402
@@ -79,9 +79,7 @@ VAT_CALC_ANSWER = {
 PRIVACY = {"path": "/privacy/", "updated": "12 November 2026"}
 VAT_REG = {"path": "/vat-registration-uae/", "name": "VAT Registration Check",
            "card": "Do you have to register for UAE VAT, or can you choose to? Check the AED 375,000 and AED 187,500 thresholds, then see the documents and EmaraTax steps."}
-VAT_REG_CHECKED = "1 December 2026"
-VAT_ER = ("FTA: VAT Executive Regulation, Cabinet Decision No. 52 of 2017 as amended (unofficial translation, September 2026)",
-          "https://tax.gov.ae//Datafolder/Files/Legislation/2026/Law-No-8-of-2017-and-its-amendments--09-2026.pdf")
+VAT_REG_CHECKED = "25 December 2026"
 VAT_REG_ANSWER = {
     "lead": "You must register for UAE VAT when your taxable supplies and imports exceed AED 375,000 over the previous 12 months, or are expected to in the next 30 days. You may register voluntarily above AED 187,500.",
     "points": [
@@ -108,8 +106,6 @@ MOF_MD84 = ("Ministry of Finance: Ministerial Decision No. 84 of 2025",
             "https://mof.gov.ae/wp-content/uploads/2025/04/Ministerial-Decision-No.-84-of-2025-on-Audited-Financial-Statements.pdf")
 FTA_CT_RETURN_NOTICE = ("FTA: return and payment deadline notice, 26 September 2026", "https://tax.gov.ae/en/media.centre/news/pr.2809.aspx")
 MOF_CT = ("Ministry of Finance: Corporate Tax", "https://mof.gov.ae/en/public-finance/tax/corporate-tax/")
-TAX_PROCEDURES = ("FTA: Federal Decree-Law No. 28 of 2022 on Tax Procedures, as amended (unofficial translation)",
-                  "https://tax.gov.ae/Datafolder/Files/Legislation/2025/Federal%20Decree-Law%20No.%2028%20of%202022%20-%20publishing%2003%2012%202025.pdf")
 FTA_NATURAL_PERSON = ("FTA: basis of taxation for natural persons",
                       "https://tax.gov.ae/en/taxes/corporate.tax/corporate.tax.topics/basis.of.taxation.natural.person.aspx")
 MOF_SBR_2029 = ("Ministry of Finance: Small Business Relief extended to 2029",
@@ -130,8 +126,6 @@ CT_RETURN_ANSWER = {
 FTA_CT_REG = ("FTA: Corporate Tax registration service", "https://tax.gov.ae/en/services/corporate.tax.registration.aspx")
 FTA_DEC3 = ("FTA Decision No. 3 of 2024 (unofficial translation)",
             "https://tax.gov.ae/Datafolder/Files/Legislation/FTA%20Decision%20No.%203%20of%202024%20on%20Registration%20Timeline%20for%20Corporate%20Tax%20-%20For%20publishing.pdf")
-FTA_PENALTIES = ("FTA: Cabinet Decision No. 40 of 2017 as amended (unofficial translation)",
-                 "https://tax.gov.ae/Datafolder/Files/Legislation/2025/Cabinet%20Decision%20No.%2040%20of%202017%20and%20its%20amendments%20-%20publishing%2011%202025.pdf")
 TRC = {"path": "/tax-residency-certificate-uae/", "name": "UAE Tax Residency Certificate: Eligibility, Fees and Documents",
        "card": "Check whether you qualify for a UAE Tax Residency Certificate, what the FTA charges and which documents to upload, for individuals and companies, for treaty or other purposes."}
 TRC_CHECKED = "8 December 2026"
@@ -414,13 +408,13 @@ def breadcrumbs_html(trail):
     return f'<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>{"".join(parts)}</ol></nav>'
 
 
-def cta_band(topic):
+def cta_band(topic, href="/#contact"):
     return f"""    <section class="section section--dark cta-band">
       <div class="container cta-inner">
         <h2 data-reveal="mask">Let&rsquo;s talk about {e(topic)}.</h2>
         <p class="lead" data-reveal>Tell us where things stand. We reply within two business days.</p>
         <div class="hero-ctas" data-reveal-stagger>
-          <a class="btn btn-gold" href="/#contact" data-magnetic>Book a consultation</a>
+          <a class="btn btn-gold" href="{href}" data-magnetic>Book a consultation</a>
           <a class="btn btn-whatsapp" href="{e(wa_link(topic))}" target="_blank" rel="noopener" data-magnetic>
             <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg> Chat on WhatsApp<span class="sr-only"> (opens WhatsApp)</span>
           </a>
@@ -494,7 +488,7 @@ def service_page(s):
         <div class="section-head">
           <p class="eyebrow" data-reveal>Key facts</p>
           <h2 id="facts-title" data-reveal="mask">The rules, in brief.</h2>
-          <p class="lead" data-reveal>From official UAE sources, last reviewed {e(REVIEWED)}. Rules change, so we confirm what applies to your business before acting.{guides}</p>
+          <p class="lead" data-reveal>From official UAE sources, last reviewed {e(s.get("reviewed", REVIEWED))}. Rules change, so we confirm what applies to your business before acting.{guides}</p>
         </div>
         <dl class="facts-list" data-reveal-stagger>
 {rows}
@@ -525,6 +519,26 @@ def service_page(s):
       </div>
     </section>"""
 
+    process_section = ""
+    if s.get("process"):
+        x = s["process"]
+        items = "\n".join(f"          <li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d in x["steps"])
+        process_section = f"""
+    <section class="section" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>{e(x["eyebrow"])}</p>
+          <h2 id="process-title" data-reveal="mask">{e(x["title"])}</h2>
+          <p class="lead" data-reveal>{e(x["lead"])}</p>
+        </div>
+        <ol class="guide-steps" data-reveal-stagger>
+{items}
+        </ol>
+      </div>
+    </section>"""
+    answer_section = answer_box(s["answer"]) if s.get("answer") else ""
+    contact_href = f'/?service={s["enquiry"]}#contact' if s.get("enquiry") else "/#contact"
+
     tool_cta = ""
     if s.get("tool"):
         label, path = s["tool"] if isinstance(s["tool"], tuple) else (s["tool"], CHECKER["path"])
@@ -545,14 +559,14 @@ def service_page(s):
         <h1 id="page-title" data-reveal="mask">{e(s["h1"])}</h1>
         <p class="lead" data-reveal>{e(s["lead"])}</p>
         <div class="hero-ctas" data-reveal-stagger>
-          <a class="btn btn-gold" href="/#contact" data-magnetic>Book a consultation</a>
+          <a class="btn btn-gold" href="{contact_href}" data-magnetic>Book a consultation</a>
           <a class="btn btn-ghost-light" href="{e(wa_link(s["name"]))}" target="_blank" rel="noopener" data-magnetic>
             <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg> WhatsApp us<span class="sr-only"> (opens WhatsApp)</span>
           </a>{tool_cta}
         </div>
       </div>
     </section>
-
+{answer_section}
     <section class="section" aria-labelledby="included-title">
       <div class="container">
         <div class="section-head">
@@ -576,7 +590,7 @@ def service_page(s):
         </ul>
       </div>
     </section>
-{experience_section}{facts_section}{prices_section}
+{process_section}{experience_section}{prices_section if s.get("process") else ""}{facts_section}{"" if s.get("process") else prices_section}
     <section class="section section--white" aria-labelledby="faq-title">
       <div class="container">
         <div class="section-head">
@@ -601,7 +615,7 @@ def service_page(s):
       </div>
     </section>
 
-{cta_band(s["name"])}
+{cta_band(s["name"], contact_href)}
   </main>
 
 {footer(s["slug"])}
@@ -2025,7 +2039,7 @@ def vat_registration_page():
         ("Late registration penalty", "AED 10,000 for not applying within the time the law allows.", FTA_PENALTIES),
         ("Fee and timing", "Registration is free. The application takes about 45 minutes, and the FTA aims to decide within 20 business days of receiving a complete application.", FTA_VAT_REG),
         ("Branches and sole establishments", "One TRN covers all branches of a company. All sole establishments of the same owner share one TRN, and their turnover is added together for the threshold.", FTA_VAT_REG),
-        ("Every emirate", "VAT is a federal tax administered by the FTA, so the same thresholds and the same EmaraTax registration apply in Dubai, Abu Dhabi, Sharjah and the other emirates.", FTA_VAT_TOPIC),
+        ("Every emirate and free zone", "VAT is a federal tax administered by the FTA, so the same thresholds and the same online EmaraTax application apply in Dubai, Abu Dhabi, Al Ain, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah, and to free zone companies such as those in Dubai South or Dubai Silicon Oasis.", FTA_VAT_TOPIC),
         ("Exception for zero-rated supplies", "A business whose supplies are only zero-rated can apply to the FTA for an exception from registration. If it then makes a standard-rated supply or import, it must tell the FTA within 10 business days, and it must register once it no longer qualifies (Article 16).", VAT_ER),
     ]
     docs = [
@@ -2035,6 +2049,12 @@ def vat_registration_page():
         ("Evidence", "Invoices, purchase orders, contracts or leases that support the turnover. Registering on expenses needs at least five VAT invoices; expected revenue needs signed purchase orders or contracts."),
         ("Optional and if applicable", "A bank letter in the company's name, and customs details if you import or export."),
     ]
+    prechecks = [
+        ("The turnover letter is complete", "It states total taxable supplies and month-by-month sales from the day the business was established to the day you apply, signed and stamped by the authorised signatory."),
+        ("The evidence fits your route", "Past turnover needs invoices. Expected revenue needs contracts or purchase orders signed and stamped by both parties. Registering on expenses needs at least five VAT invoices that together exceed AED 187,500."),
+        ("The signatory is authorised", "If the manager is not named in the memorandum of association, or someone else will sign, attach a power of attorney."),
+        ("Every licence is included", "Upload the valid trade licence and any branch licences. One owner's sole establishments go in one application, with their turnover added together."),
+    ]
     steps = [
         ("Create an EmaraTax account", "Sign up on the FTA website and activate the account."),
         ("Add a taxable person", "From the dashboard, create a new taxable person profile for the business and open it."),
@@ -2043,14 +2063,15 @@ def vat_registration_page():
     ]
     faq = [
         ("What is the VAT registration threshold in the UAE?", "AED 375,000 of taxable supplies and imports for mandatory registration, and AED 187,500 of taxable supplies and imports or taxable expenses for voluntary registration."),
-        ("Is VAT registration different in Dubai, Abu Dhabi or Sharjah?", "No. VAT is a federal tax administered by the FTA. The thresholds, documents and EmaraTax application are the same in every emirate."),
+        ("Is VAT registration different in Dubai, Abu Dhabi or Sharjah?", "No. VAT is a federal tax administered by the FTA. The thresholds, documents and EmaraTax application are the same in every emirate, and you apply online wherever your trade licence was issued."),
         ("What documents are required for VAT registration in the UAE?", "For a company: the trade licence, certificate of incorporation and memorandum of association, Emirates ID and passport copies of the owners and authorised signatories, a signed turnover declaration letter, and invoices, contracts or purchase orders that support the turnover. Each is uploaded as a PDF on EmaraTax."),
         ("When does a new company have to register for VAT?", "Once its taxable supplies and imports are expected to exceed AED 375,000 in the next 30 days, or have exceeded it over the previous 12 months, and within 30 days of that. A new company can also register voluntarily when expected supplies or expenses exceed AED 187,500, with signed purchase orders or contracts as evidence."),
         ("What is the deadline to register for VAT?", "30 days from the date you become required to register. Missing it carries an AED 10,000 penalty."),
         ("Do small businesses have to register for VAT?", "It depends on taxable supplies and imports, not on the size of the business: registration is required above AED 375,000 and optional above AED 187,500. Small Business Relief is a Corporate Tax election and does not change the VAT thresholds."),
         ("Can I be excepted from VAT registration?", "Only if all your supplies are zero-rated. You can then apply to the FTA for an exception from registration, and you must tell the FTA within 10 business days if you make a standard-rated supply or import (Article 16 of the VAT Executive Regulation)."),
         ("How long does VAT registration take?", "About 45 minutes to submit online. The FTA aims to decide within 20 business days of receiving a complete application."),
-        ("Is there a fee to register for VAT?", "No. VAT registration through EmaraTax is free."),
+        ("Is there a fee to register for VAT?", "No. VAT registration through EmaraTax is free. If you would rather have it done for you, Accuminds prepares the documents and the application from AED 750, fixed in writing after a free call."),
+        ("When is my first VAT return due?", "Within 28 days of the end of your first tax period. The due date of the first return is shown on your VAT registration certificate."),
         ("What is the penalty for late VAT registration?", "AED 10,000 if you do not apply within 30 days of becoming required to register."),
         ("Can I register for VAT on expenses alone?", "Yes, voluntarily, if taxable expenses exceed AED 187,500. The FTA asks for at least five VAT invoices as evidence."),
         ("Does each branch need its own TRN?", "No. All branches register under the company's single TRN and file one VAT return."),
@@ -2069,6 +2090,7 @@ def vat_registration_page():
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
     ]}
     doc_cards = "\n".join(f'          <li class="incl"><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in docs)
+    precheck_cards = "\n".join(f'          <li class="incl"><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in prechecks)
     step_items = "\n".join(f"          <li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d in steps)
     ctas = """          <a class="btn btn-gold" href="#check" data-magnetic>Check if you must register <span aria-hidden="true">&darr;</span></a>
           <a class="btn btn-ghost-light" href="/services/vat-services-uae/" data-magnetic>VAT registration service</a>"""
@@ -2137,6 +2159,30 @@ def vat_registration_page():
         <ol class="guide-steps" data-reveal-stagger>
 {step_items}
         </ol>
+        <aside class="checker-strip" id="done-for-you" data-reveal aria-labelledby="done-for-you-title">
+          <div class="checker-strip-copy">
+            <p class="eyebrow">Done for you</p>
+            <h3 id="done-for-you-title">Rather we handle your VAT registration?</h3>
+            <p>We confirm whether you must register, prepare the turnover letter and evidence, and complete the application with you. From AED 750, fixed in writing after a free call. See all our <a class="u-link" href="/services/vat-services-uae/">VAT services</a>.</p>
+          </div>
+          <div class="strip-ctas">
+            <a class="btn btn-gold" href="/?service=fta-compliance#contact">Ask about VAT registration <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-whatsapp" href="{e(wa_link("VAT registration"))}" target="_blank" rel="noopener">WhatsApp us<span class="sr-only"> (opens WhatsApp)</span></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="precheck-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Before you submit</p>
+          <h2 id="precheck-title" data-reveal="mask">Four checks that save you time.</h2>
+          <p class="lead" data-reveal>The FTA counts its 20 business days from a completed application, so a missing document delays your TRN.</p>
+        </div>
+        <ul class="incl-grid" data-reveal-stagger>
+{precheck_cards}
+        </ul>
       </div>
     </section>
 
